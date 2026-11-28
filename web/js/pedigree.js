@@ -1,6 +1,6 @@
 // A model's pedigree in the browser: the same Cypher and rules as pedigree/checks.py, on Relate's WebAssembly build.
 
-export const RELATE_VERSION = "1.2.0";
+export const RELATE_VERSION = "1.4.0";
 const RELATE_URL = `https://cdn.jsdelivr.net/npm/@relate/relate-wasm@${RELATE_VERSION}/relate.js`;
 const TRAINED = ["finetune", "adapter", "merge"];
 

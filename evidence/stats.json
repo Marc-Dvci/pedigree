@@ -808,7 +808,7 @@
     "rows": 914842,
     "self_loops": 1235
   },
-  "seconds": 2.11,
+  "seconds": 1.63,
   "coverage": {
     "models": 213928,
     "traced_on_every_branch": 205775,

@@ -16,7 +16,7 @@ I led AI use cases for an internal-audit function, and the first question about 
 
 | Live page | Built with | Store | Headline result |
 |---|---|---|---|
-| [Open it](https://marc-dvci.github.io/pedigree/) (Relate runs in the tab) | Relate by Neo4j 1.2.0: Python, CLI, MCP, WebAssembly | Single file, [`pedigree.rl`](pedigree.rl) | 12,038 models inherit Llama 3.1 terms; 2,516 declare them |
+| [Open it](https://marc-dvci.github.io/pedigree/) (Relate runs in the tab) | Relate by Neo4j 1.4.0: Python, CLI, MCP, WebAssembly | Single file, [`pedigree.rl`](pedigree.rl) | 12,038 models inherit Llama 3.1 terms; 2,516 declare them |
 
 Pedigree reads the family trees that model cards declare for the releases of Meta Llama, Google, Qwen, Mistral AI and
 DeepSeek: 213,928 models in the Hugging Face snapshot of 14 November 2026, and 41 obligations quoted from 14 licences.
@@ -40,7 +40,7 @@ the snapshot, is reported as unknown.
 
 ![The page tracing three models: NousResearch/Hermes-3-Llama-3.1-8B with its Llama 3.1 parent; a merge of nine 70B models whose family tree carries Llama 3, 3.1 and 3.3 licence stamps; and Comfy-Org/Qwen-Image-2.1 below a research-only licence](docs/examples.gif)
 
-The page runs Relate 1.2.0 in the browser tab, compiled to WebAssembly, on a slice of the graph: the most downloaded
+The page runs Relate 1.4.0 in the browser tab, compiled to WebAssembly, on a slice of the graph: the most downloaded
 models under each licence with obligations, with all their ancestors (1,280 models). It runs the same Cypher as the
 command line, and a [parity check](web/test/parity.mjs) proves the two give the same answers.
 
@@ -116,7 +116,7 @@ from which ancestor, by which path, under which clause?**
    ancestor, then the ancestor's licence and its obligations, keeping the nearest ancestor for each. The same walk names
    where the declared tree leaves the graph: an ancestor whose card is not in the snapshot, or one outside the traced
    family trees. It reports a declared licence that the terms table does not hold as unknown. A full check
-   of one model took 0.9 milliseconds at the median over 24 models, and 2.6 at the slowest
+   of one model took 0.8 milliseconds at the median over 24 models, and 2.3 at the slowest
    ([`evidence/timings.json`](evidence/timings.json), `python experiments/timings.py`). Shortest paths matter here: one
    dense family of merges has 426 descendants and far more paths.
 
@@ -161,7 +161,7 @@ the models' live Hub cards.
 ## Results
 
 Figures on the pinned snapshot, for third-party models (the five families' own releases are left out). They are in
-[`evidence/stats.json`](evidence/stats.json), computed in Cypher by [`stats.py`](pedigree/stats.py) in 2.1 seconds.
+[`evidence/stats.json`](evidence/stats.json), computed in Cypher by [`stats.py`](pedigree/stats.py) in 1.6 seconds.
 
 | Licence | Models that inherit its terms | Declare the same licence | Declare another | Declare none |
 |---|---|---|---|---|
@@ -215,7 +215,7 @@ With Docker: `docker compose up web` serves the page at http://localhost:8080, a
 In Claude Code, the repository's [`.mcp.json`](.mcp.json) offers the `pedigree` MCP server and
 [`.claude/settings.json`](.claude/settings.json) installs the pre-download hook.
 
-The Relate CLI, version 1.2.0 like the Python package ([install](https://relatedb.ai/docs/get-started/install/)), opens the graph directly:
+The Relate CLI, version 1.4.0 like the Python package ([install](https://relatedb.ai/docs/get-started/install/)), opens the graph directly:
 
 ```sh
 relate --read-only --database pedigree.rl "MATCH (m:Model)-[:DECLARES]->(l:Licence) RETURN l.id, count(m) ORDER BY count(m) DESC LIMIT 10"

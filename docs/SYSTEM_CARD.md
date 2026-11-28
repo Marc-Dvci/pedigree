@@ -25,7 +25,7 @@ ancestor whose card is not in the snapshot, or that sits outside the traced fami
 |---|---|---|
 | Lineage and licences | `librarian-bots/model_cards_with_metadata`, commit `be6e076`; the Hub API for 775 gated family models | Every model, its parents and its declared licence |
 | Obligations | The licence texts, quoted with their source ([`sources/obligations.csv`](../sources/obligations.csv)) | What each licence passes to derivatives |
-| Checks | Cypher on Relate by Neo4j 1.2.0 | Decide every finding |
+| Checks | Cypher on Relate by Neo4j 1.4.0 | Decide every finding |
 | Agents | Any MCP client; the pre-download hook | Ask and act on the findings |
 | Agent evaluation | Qwen 3.8 Flash, Alibaba Cloud Model Studio | Measure answers from the card against answers with the tools |
 

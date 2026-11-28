@@ -58,7 +58,7 @@ def page(browser: Any, base_url: str) -> Iterator[Page]:
 
 def test_relate_runs_in_the_tab_on_the_pinned_snapshot(page: Page) -> None:
     status = page.inner_text("#status")
-    assert status.startswith("Relate 1.2.0 running in this tab (WebAssembly):")
+    assert status.startswith("Relate 1.4.0 running in this tab (WebAssembly):")
     assert "from a snapshot of 914,842 Hub model cards (revision be6e076)" in status
 
 

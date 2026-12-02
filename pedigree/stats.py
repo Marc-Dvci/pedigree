@@ -107,3 +107,31 @@ def summary(conn: relate.Connection, exclude: list[str] | None = None) -> dict[s
                 **naming(conn, licence, match.group(1), exclude),
             }
     return out
+
+
+RESTRICTIVE = ["naming", "use_policy", "non_commercial", "user_threshold"]
+
+# For each third-party model, the licences with restrictive terms it inherits, its own declared licence and its direct
+# parents' declared licences. A card that names its licence only in free text (`license:other`) is counted as
+# declaring whatever it inherits, on the model and on its parents, so these figures can only be too low.
+CARD_AND_PARENTS = f"""
+MATCH (l:Licence) WHERE EXISTS {{ (l)-[:REQUIRES]->(o:Obligation) WHERE o.kind IN $kinds }}
+MATCH (l)<-[:DECLARES]-(a:Model)
+MATCH p = ANY SHORTEST (a)<-[:DERIVED_FROM]-{{1,{MAX_DEPTH}}}(m:Model)
+WHERE NOT m.author IN $exclude
+WITH DISTINCT m, l.id AS licence
+WITH m, collect(licence) AS inherited
+OPTIONAL MATCH (m)-[:DERIVED_FROM]->(parent:Model)
+WITH m, inherited, [x IN collect(parent.licence) WHERE x IS NOT NULL] AS parents, coalesce(m.licence, 'none') AS own
+RETURN count(m) AS inheriting,
+  sum(CASE WHEN own <> 'other' AND any(x IN inherited WHERE x <> own) THEN 1 ELSE 0 END) AS not_on_own_card,
+  sum(CASE WHEN own <> 'other' AND NOT 'other' IN parents
+           AND any(x IN inherited WHERE x <> own AND NOT x IN parents) THEN 1 ELSE 0 END) AS not_on_own_or_parent_cards
+"""
+
+
+def card_and_parents(conn: relate.Connection, exclude: list[str] | None = None) -> dict[str, int]:
+    """How many models inherit restrictive terms (naming, use policy, non-commercial, user threshold) from a licence
+    that their own card does not declare, and that neither their own card nor any direct parent's card declares."""
+    found = rows(conn, CARD_AND_PARENTS, {"kinds": RESTRICTIVE, "exclude": exclude or []})[0]
+    return {k: int(found[k] or 0) for k in ("inheriting", "not_on_own_card", "not_on_own_or_parent_cards")}

@@ -7,6 +7,12 @@
     "google",
     "Qwen",
     "mistralai",
-    "deepseek-ai"
+    "deepseek-ai",
+    "microsoft",
+    "openai",
+    "black-forest-labs",
+    "stabilityai",
+    "stable-diffusion-v1-5",
+    "CompVis"
   ]
 }

@@ -5,8 +5,9 @@
 Pedigree is for the engineer, the coding agent and the reviewer who decide whether an open model from Hugging Face can
 go into a product. It reports which licence terms a model inherits from the models it was built on, from which
 ancestor, by which path and under which clause. It reads the family trees that model cards declare for the releases of
-Meta Llama, Google, Qwen, Mistral AI and DeepSeek (213,928 models, Hub snapshot of 14 November 2026), and the terms of
-14 licences.
+Meta Llama, Google, Qwen, Mistral AI, DeepSeek, Microsoft, OpenAI, Black Forest Labs and Stability AI, with the Stable
+Diffusion 1 releases of CompVis and stable-diffusion-v1-5 (249,684 models, Hub snapshot of 14 November 2026), and the
+terms of 20 licences.
 
 ## Uses it is built for
 
@@ -23,7 +24,7 @@ ancestor whose card is not in the snapshot, or that sits outside the traced fami
 
 | Component | Model or source | Role |
 |---|---|---|
-| Lineage and licences | `librarian-bots/model_cards_with_metadata`, commit `be6e076`; the Hub API for 775 gated family models | Every model, its parents and its declared licence |
+| Lineage and licences | `librarian-bots/model_cards_with_metadata`, commit `be6e076`; the Hub API for the 917 family models the snapshot leaves out | Every model, its parents and its declared licence |
 | Obligations | The licence texts, quoted with their source ([`sources/obligations.csv`](../sources/obligations.csv)) | What each licence passes to derivatives |
 | Checks | Cypher on Relate by Neo4j 1.4.0 | Decide every finding |
 | Agents | Any MCP client; the pre-download hook | Ask and act on the findings |
@@ -31,14 +32,16 @@ ancestor whose card is not in the snapshot, or that sits outside the traced fami
 
 ## Evaluation
 
-- **The checks.** 58 tests build small family trees with the real builder and check every rule: a fine-tune inherits
+- **The checks.** 66 tests; most build small family trees with the real builder and check every rule: a fine-tune inherits
   every obligation of its ancestors' licences, the nearest ancestor is named with its path, a merge inherits from both
   parents, a quantisation inherits but is not a newly trained model, a licence named only in the card or one the terms
   table does not hold leaves the declared terms unknown, and a base model outside the snapshot or the traced trees is
   named. They cover 99% of the decision core's lines and 96% of its branches.
-- **The browser.** The page's code gives the Python answers on 13 of 13 models ([`web/test/parity.mjs`](../web/test/parity.mjs)).
-- **The sources.** All 41 quoted obligations are found word for word in the licence texts at their source URLs, and all
-  34 lineage edges on the paths of the 21 evaluated models match the models' live Hub cards
+- **The browser.** The page's code gives the Python answers on 16 of 16 models ([`web/test/parity.mjs`](../web/test/parity.mjs)).
+- **The sources.** All 58 quoted obligations are found word for word in the licence texts at their source URLs, and all
+  34 lineage edges on the paths of the 21 evaluated models match the models' live Hub cards. On 500 models drawn at
+  random from every third-party model that inherits terms, 481 of the 488 edges whose model is still on the Hub match
+  its card today; the 7 others belong to cards edited after the snapshot
   ([`evidence/sources-check.json`](../evidence/sources-check.json)).
 - **The agent.** On 21 real models, three times each, Qwen 3.8 Flash named the licences a model inherits as the graph
   does 27 times in 63 from the model's card, and 63 times in 63 with the Pedigree tools. On the 5 models whose family tree

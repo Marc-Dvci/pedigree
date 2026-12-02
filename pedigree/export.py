@@ -40,8 +40,9 @@ def _props(props: dict[str, Any]) -> str:
     )
 
 
-def pick(conn: relate.Connection, per_licence: int) -> list[str]:
-    """The most downloaded models under each licence that carries obligations beyond a notice, and their ancestors."""
+def pick(conn: relate.Connection, per_licence: int, include: list[str] | None = None) -> list[str]:
+    """The most downloaded models under each licence that carries obligations beyond a notice, the models in `include`
+    (the page's examples), and all their ancestors."""
     # Licences whose obligations go beyond keeping a notice (the permissive licences only ask for that).
     licences = [
         r["id"]
@@ -67,6 +68,7 @@ def pick(conn: relate.Connection, per_licence: int) -> list[str]:
             )
             best.update({r["id"]: int(r["d"] or 0) for r in found})
         chosen.update(sorted(best, key=lambda i: (-best[i], i))[:per_licence])
+    chosen.update(i for i in include or [] if rows(conn, "MATCH (m:Model {id: $id}) RETURN m.id AS id", {"id": i}))
     ids = sorted(chosen)
     ancestors = rows(
         conn,
@@ -106,10 +108,14 @@ def slice_script(conn: relate.Connection, ids: list[str]) -> str:
 
 
 def export(
-    conn: relate.Connection, out_dir: Path, per_licence: int = 60, stats: dict[str, Any] | None = None
+    conn: relate.Connection,
+    out_dir: Path,
+    per_licence: int = 60,
+    stats: dict[str, Any] | None = None,
+    include: list[str] | None = None,
 ) -> dict[str, int]:
     out_dir.mkdir(parents=True, exist_ok=True)
-    ids = pick(conn, per_licence)
+    ids = pick(conn, per_licence, include)
     (out_dir / "slice.cypher").write_text(slice_script(conn, ids), encoding="utf-8")
     (out_dir / "queries.json").write_text(json.dumps(query_texts(), indent=2) + "\n", encoding="utf-8")
     if stats is not None:

@@ -30,6 +30,13 @@ OTHER_NAMES = {
     "deepseek": "deepseek",
     "deepseek-license": "deepseek",
     "gemma-terms-of-use": "gemma",
+    "flux-1-dev-non-commercial-license": "flux-1-dev-non-commercial-license",
+    "flux-dev-non-commercial-license": "flux-dev-non-commercial-license",
+    "flux-non-commercial-license": "flux-non-commercial-license",
+    # Stability AI publishes the same Community License under three names.
+    "stabilityai-ai-community": "stabilityai-ai-community",
+    "stability-ai-community": "stabilityai-ai-community",
+    "stable-audio-community": "stabilityai-ai-community",
 }
 
 

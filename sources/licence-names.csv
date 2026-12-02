@@ -13,3 +13,9 @@ creativeml-openrail-m,CreativeML Open RAIL-M,license:creativeml-openrail-m
 cc-by-nc-4.0,Creative Commons Attribution-NonCommercial 4.0,license:cc-by-nc-4.0
 apache-2.0,Apache License 2.0,license:apache-2.0
 mit,MIT License,license:mit
+openrail++,CreativeML Open RAIL++-M,license:openrail++
+flux-1-dev-non-commercial-license,FLUX.1 [dev] Non-Commercial License,license:other with license_name flux-1-dev-non-commercial-license
+flux-dev-non-commercial-license,FLUX [dev] Non-Commercial License,license:other with license_name flux-dev-non-commercial-license
+flux-non-commercial-license,FLUX Non-Commercial License,license:other with license_name flux-non-commercial-license
+stabilityai-ai-community,Stability AI Community License,"license:other with license_name stabilityai-ai-community, stability-ai-community or stable-audio-community"
+cc-by-nc-sa-4.0,Creative Commons Attribution-NonCommercial-ShareAlike 4.0,license:cc-by-nc-sa-4.0

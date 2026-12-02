@@ -15,7 +15,10 @@ import relate
 MAX_DEPTH = 30
 TRAINED = ("finetune", "adapter", "merge")  # relations that create a new model (a quantisation repackages one)
 # The owners whose releases root the family trees the graph traces (the build's --family default).
-FAMILIES = ["meta-llama", "google", "Qwen", "mistralai", "deepseek-ai"]
+FAMILIES = [
+    "meta-llama", "google", "Qwen", "mistralai", "deepseek-ai",
+    "microsoft", "openai", "black-forest-labs", "stabilityai", "stable-diffusion-v1-5", "CompVis",
+]  # fmt: skip
 
 
 def rows(conn: relate.Connection, query: str, params: dict[str, Any] | None = None) -> list[dict[str, Any]]:

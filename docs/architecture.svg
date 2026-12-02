@@ -27,11 +27,11 @@
 
   <text x="60" y="440" class="author">huggingface.co</text>
   <text x="60" y="476" class="name">Hub API</text>
-  <g class="stamp"><rect x="60" y="492" width="282" height="32" rx="4" stroke="#1d4ed8"/><text x="201" y="514" text-anchor="middle" fill="#1d4ed8">775 GATED FAMILY MODELS</text></g>
+  <g class="stamp"><rect x="60" y="492" width="212" height="32" rx="4" stroke="#1d4ed8"/><text x="166" y="514" text-anchor="middle" fill="#1d4ed8">917 FAMILY MODELS</text></g>
 
   <text x="60" y="680" class="author">sources/</text>
   <text x="60" y="716" class="name">obligations.csv</text>
-  <g class="stamp"><rect x="60" y="732" width="362" height="32" rx="4" stroke="#9d174d"/><text x="241" y="754" text-anchor="middle" fill="#9d174d">41 OBLIGATIONS · 14 LICENCES</text></g>
+  <g class="stamp"><rect x="60" y="732" width="362" height="32" rx="4" stroke="#9d174d"/><text x="241" y="754" text-anchor="middle" fill="#9d174d">58 OBLIGATIONS · 20 LICENCES</text></g>
   <text x="60" y="800" class="note">each quoted from the licence text</text>
 
   <!-- Bracket into the file -->
@@ -41,8 +41,8 @@
   <!-- The file -->
   <text x="560" y="420" class="author">Relate by Neo4j</text>
   <text x="560" y="470" class="big">pedigree.rl</text>
-  <g class="stamp"><rect x="560" y="492" width="214" height="32" rx="4" stroke="#0f766e"/><text x="667" y="514" text-anchor="middle" fill="#0f766e">213,928 MODELS</text></g>
-  <g class="stamp"><rect x="560" y="536" width="284" height="32" rx="4" stroke="#0f766e"/><text x="702" y="558" text-anchor="middle" fill="#0f766e">220,768 LINEAGE EDGES</text></g>
+  <g class="stamp"><rect x="560" y="492" width="214" height="32" rx="4" stroke="#0f766e"/><text x="667" y="514" text-anchor="middle" fill="#0f766e">249,684 MODELS</text></g>
+  <g class="stamp"><rect x="560" y="536" width="284" height="32" rx="4" stroke="#0f766e"/><text x="702" y="558" text-anchor="middle" fill="#0f766e">255,892 LINEAGE EDGES</text></g>
   <text x="560" y="606" class="note">one file, compacted by relate clone</text>
 
   <path d="M880,468 H956" class="rule"/>

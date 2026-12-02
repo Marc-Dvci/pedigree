@@ -187,7 +187,7 @@ def test_a_cypher_literal_is_written_for_every_property_type() -> None:
 UNKNOWNS = [
     {"modelId": "meta-llama/Llama-3.1-8B", "tags": ["license:llama3.1"]},
     {"modelId": "fan/own-terms", "tags": ["base_model:finetune:meta-llama/Llama-3.1-8B", "license:other"]},
-    {"modelId": "fan/sa-terms", "tags": ["base_model:finetune:meta-llama/Llama-3.1-8B", "license:cc-by-nc-sa-4.0"]},
+    {"modelId": "fan/sa-terms", "tags": ["base_model:finetune:meta-llama/Llama-3.1-8B", "license:gpl-3.0"]},
     {"modelId": "fan/no-terms", "tags": ["base_model:finetune:meta-llama/Llama-3.1-8B"]},
     {"modelId": "indie/original", "tags": ["license:mit"]},
     {"modelId": "fan/mix", "tags": [
@@ -228,8 +228,8 @@ def test_a_licence_the_terms_table_does_not_hold_leaves_the_declared_terms_unkno
     from pedigree.cli import needs_review, render
 
     result = checks.check(unknowns, "fan/sa-terms")
-    assert (result["declared"], result["declared_terms"], result["differs"]) == ("cc-by-nc-sa-4.0", "unknown", [])
-    assert "Declared terms unknown: the terms table does not hold cc-by-nc-sa-4.0." in render(result)
+    assert (result["declared"], result["declared_terms"], result["differs"]) == ("gpl-3.0", "unknown", [])
+    assert "Declared terms unknown: the terms table does not hold gpl-3.0." in render(result)
     assert needs_review(result)
 
 

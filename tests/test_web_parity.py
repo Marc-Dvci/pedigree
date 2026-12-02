@@ -27,10 +27,13 @@ MODELS = [
     "mradermacher/Cthulhu-70B-v1-i1-GGUF",
     "casperhansen/llama-3.3-70b-instruct-awq",
     "meta-llama/Llama-3.1-8B-Instruct",
-    "Unbabel/Tower-Plus-72B",  # declares a licence the terms table does not hold
+    "Unbabel/Tower-Plus-72B",  # declares CC BY-NC-SA 4.0 under a Qwen licence
+    "Bl4ckSpaces/AllInOne-XL-V12.5",  # declares a licence the terms table does not hold (openrail)
     "tokyotech-llm/Llama-3.1-Swallow-70B-Instruct-v0.3",  # named as a base model, no card in the snapshot
     "Casual-Autopsy/L3-Umbral-Mind-RP-v3.0-8B",  # outside the traced family trees
     "DavidAU/L3-Dark-Planet-8B",  # an ancestor outside the traced family trees
+    "Comfy-Org/USO_1.0_Repackaged",  # a non-commercial licence two steps up, behind two Apache-2.0 cards
+    "neo4j/text2cypher-gemma-2-9b-it-finetuned-2024v1",  # declares the licence it inherits
 ]
 
 

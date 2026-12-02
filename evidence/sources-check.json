@@ -1,19 +1,24 @@
 {
-  "checked": "2026-11-24",
+  "checked": "2026-12-02",
   "quotes": {
-    "obligations": 41,
-    "found": 41,
+    "obligations": 58,
+    "found": 58,
     "missing": [],
     "sources": [
       {
         "url": "https://ai.google.dev/gemma/terms",
-        "bytes": 121929,
-        "sha256": "98a26148d017ca1d6a058c46d5b0bcdc89fc8ef1ca486d09b7316933c00a14f2"
+        "bytes": 123767,
+        "sha256": "1fcded8c53229f5114ea0b2c25cf2072651f7d08424125fb51985014e2d59c49"
+      },
+      {
+        "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode",
+        "bytes": 53616,
+        "sha256": "5ae56fadd036fe77051b605a32c5a71c3ed67d0471f4e628bd75cdc14235345f"
       },
       {
         "url": "https://creativecommons.org/licenses/by-nc/4.0/legalcode",
-        "bytes": 50835,
-        "sha256": "ed33220ec867f0bbb66f7b4c909393c4b83cba3c1dba848c54174c64d424e137"
+        "bytes": 50753,
+        "sha256": "6c2977c5170832a7f09c6a0d17c9ecf8476d22553789ebe2fce3ccbd4d14166e"
       },
       {
         "url": "https://huggingface.co/Qwen/Qwen2.5-3B/raw/main/LICENSE",
@@ -31,6 +36,11 @@
         "sha256": "be351ebe7ac01bcdbb018639aadcfd38f136b7dc3f2a3d4d3a24db51d1b210ef"
       },
       {
+        "url": "https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0/raw/main/LICENSE.md",
+        "bytes": 14109,
+        "sha256": "19b6998b569b53ac1fc2158a8a3202c8699a9a4605b47075715d9c96be7fb6d0"
+      },
+      {
         "url": "https://mistral.ai/licenses/MNPL-0.1.md",
         "bytes": 11671,
         "sha256": "1c3ad900aadcfb8a6846aa57bb2672e8af060e9f802e09ec2c54f44751be173e"
@@ -42,8 +52,23 @@
       },
       {
         "url": "https://opensource.org/license/mit",
-        "bytes": 200124,
-        "sha256": "7034553ead79e2045ab6b3cfe147dcd567c92961354e52e5ebf6bb15a223dfd7"
+        "bytes": 200624,
+        "sha256": "b288077a9d8a19146dc9e203e68d00ac96a4dffaf18282e2e141bc5054ec9746"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/black-forest-labs/flux/main/model_licenses/LICENSE-FLUX1-dev",
+        "bytes": 18621,
+        "sha256": "6f7b3d94ddd94380a4dc2d1211ed57883d320dea96f4393b34d4a454041029e1"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/black-forest-labs/flux2/main/model_licenses/LICENSE-FLUX-DEV",
+        "bytes": 18764,
+        "sha256": "49d6e28784b26ba85d2849a68c2d1144600f0bf52136878cd152f604c65580a8"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/black-forest-labs/flux2/main/model_licenses/LICENSE-FLUX-NON-COMMERICAL",
+        "bytes": 18157,
+        "sha256": "e98f298dae1bcc91aeb13e30948d8600418d8a161840e34078bbaf2b18abcecc"
       },
       {
         "url": "https://raw.githubusercontent.com/deepseek-ai/DeepSeek-V3/main/LICENSE-MODEL",
@@ -71,6 +96,11 @@
         "sha256": "4fa551d4f938f68b8c1e6afa9d28befb70e3f33f75d0753248d530364aeea40f"
       },
       {
+        "url": "https://stability.ai/community-license-agreement",
+        "bytes": 282572,
+        "sha256": "dee4b437540b1f99b1d4949744c5b7f4e9b0947d08e09e30e8614633a9d852a1"
+      },
+      {
         "url": "https://www.apache.org/licenses/LICENSE-2.0",
         "bytes": 11358,
         "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
@@ -81,6 +111,352 @@
     "models": 21,
     "edges": 34,
     "match": 34,
-    "differ": []
+    "differ": [],
+    "removed_since_snapshot": []
+  },
+  "lineage_sample": {
+    "models": 500,
+    "seed": 2026,
+    "edges": 548,
+    "match": 481,
+    "differ": [
+      {
+        "child": "SiddhJagani/Qwen3.8-9B-mlx-2Bit",
+        "parent": "empero-ai/Qwen3.8-9B",
+        "relation": "quantized"
+      },
+      {
+        "child": "joe2643/Qwen3-ASR-1.7B-Cantonese-HK-GGUF",
+        "parent": "joe2643/Qwen3-ASR-1.7B-Cantonese-HK",
+        "relation": "quantized"
+      },
+      {
+        "child": "litert-community/efficientnet_b4",
+        "parent": "google/efficientnet-b4",
+        "relation": "finetune"
+      },
+      {
+        "child": "minsu0567/Uni-IAD-R2-Qwen3.5-GRPO-answer_last-adapter",
+        "parent": "minsu0567/Uni-IAD-R2-Qwen3.5-answer-last",
+        "relation": "finetune"
+      },
+      {
+        "child": "minsu0567/Uni-IAD-R2-Qwen3.5-answer-last",
+        "parent": "unsloth/Qwen3.5-4B",
+        "relation": "finetune"
+      },
+      {
+        "child": "mradermacher/Qwen2.5-leetcoder-7B-GGUF",
+        "parent": "justindal/Qwen2.5-leetcoder-7B",
+        "relation": "quantized"
+      },
+      {
+        "child": "xu2409324124/qwen3-4b-latex-correction-v3-gguf-q4-k-m",
+        "parent": "Qwen/Qwen3-4B-Instruct-2507",
+        "relation": "quantized"
+      }
+    ],
+    "removed_since_snapshot": [
+      {
+        "child": "AutomatosX/AX-Swift-1.5-Qwen3.8-27B-MLX-AXQ-MXFP4-MTP",
+        "parent": "ukisai/Swift-1.5-Qwen3.8-27b",
+        "relation": "quantized"
+      },
+      {
+        "child": "Darksmoke1/strix-trading-vl-9b-v2",
+        "parent": "Qwen/Qwen3.5-9B",
+        "relation": "quantized"
+      },
+      {
+        "child": "EigenLabs/Qwen3.8-27B-oQ4",
+        "parent": "Qwen/Qwen3.8-27B",
+        "relation": "quantized"
+      },
+      {
+        "child": "Frank94/biros-v1-test-rainer-v2-checkpoint",
+        "parent": "unsloth/Qwen3.5-0.8B",
+        "relation": "adapter"
+      },
+      {
+        "child": "Godners/dao-zang-sft-qwen3-0.6b",
+        "parent": "Qwen/Qwen2.5-0.5B-Instruct",
+        "relation": "adapter"
+      },
+      {
+        "child": "Godwinlyamba/sanity-1775802242",
+        "parent": "mistralai/Mistral-7B-Instruct-v0.2",
+        "relation": "adapter"
+      },
+      {
+        "child": "L1nus/qwen3-4b-thinking-2507-pubmedqa-final-only-no-ctx-default-5000",
+        "parent": "unsloth/Qwen3-4B-Thinking-2507",
+        "relation": "finetune"
+      },
+      {
+        "child": "Phonepadith/aidc-5k-merged-gemma-3-4b-it",
+        "parent": "google/gemma-3-4b-it",
+        "relation": "quantized"
+      },
+      {
+        "child": "Sanghyang00/ELARSpeech-Whisper-Large-v3-wsk",
+        "parent": "openai/whisper-large-v3",
+        "relation": "finetune"
+      },
+      {
+        "child": "SeaArt-Reaserch/Qwen3.5-9B-SFT-v4-yongzi-step300",
+        "parent": "Qwen/Qwen3.5-9B-Base",
+        "relation": "finetune"
+      },
+      {
+        "child": "Seltaa/luca-26b-crack",
+        "parent": "jenerallee78/gemma-4-26B-A4B-it-ara-abliterated",
+        "relation": "quantized"
+      },
+      {
+        "child": "SeongryongJung/opsd-pro-qwen3-0.6b-alpha0.2-poe-step-25",
+        "parent": "Qwen/Qwen3-0.6B",
+        "relation": "adapter"
+      },
+      {
+        "child": "Setaremsb/phi3-mini-sql-adapter",
+        "parent": "Qwen/Qwen2.5-7B-Instruct",
+        "relation": "finetune"
+      },
+      {
+        "child": "TheBurgstall/GroupPhoto-LoRA-LTX-2-19b",
+        "parent": "Comfy-Org/ltx-2",
+        "relation": "finetune"
+      },
+      {
+        "child": "Yaldat/Yalda-Embedding9",
+        "parent": "Qwen/Qwen3-0.6B-Base",
+        "relation": "finetune"
+      },
+      {
+        "child": "Yunshanccx/supergemma4-26b-uncensored-gguf-v2",
+        "parent": "google/gemma-4-26B-A4B-it",
+        "relation": "quantized"
+      },
+      {
+        "child": "aayush1306/finetune-oss-v12-full-4bit",
+        "parent": "unsloth/gpt-oss-20b-unsloth-bnb-4bit",
+        "relation": "quantized"
+      },
+      {
+        "child": "anissssshhhhhh/llama_annotatorcountry_brazil_biased_hatexplain_perception",
+        "parent": "meta-llama/Llama-3.1-8B-Instruct",
+        "relation": "adapter"
+      },
+      {
+        "child": "anissssshhhhhh/qwen_victim_no_biased_hatexplain_perception",
+        "parent": "Qwen/Qwen2.5-7B-Instruct",
+        "relation": "adapter"
+      },
+      {
+        "child": "ascerfcefc/sanskrit-poetry-sft-v13",
+        "parent": "Qwen/Qwen3-4B-Base",
+        "relation": "finetune"
+      },
+      {
+        "child": "constructai/DeepSeek-R1-Distill-Qwen-7B-4bit",
+        "parent": "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B",
+        "relation": "quantized"
+      },
+      {
+        "child": "cuongdk253/qwen-grpo-lora-200",
+        "parent": "Qwen/Qwen3.5-4B",
+        "relation": "adapter"
+      },
+      {
+        "child": "dakebone/csd-sft-bnmech",
+        "parent": "Qwen/Qwen2.5-7B-Instruct",
+        "relation": "finetune"
+      },
+      {
+        "child": "elliottshort/dante-spark",
+        "parent": "Qwen/Qwen3.5-0.8B",
+        "relation": "finetune"
+      },
+      {
+        "child": "eriksandi123/sr_5_qwen3_5_08B_lora_cpt_eval",
+        "parent": "unsloth/Qwen3.5-0.8B-Base",
+        "relation": "finetune"
+      },
+      {
+        "child": "eruzak/qwen3-8b-grpo-binary-base-200step",
+        "parent": "Qwen/Qwen3-8B",
+        "relation": "finetune"
+      },
+      {
+        "child": "eugene123tw/rldx1_pusht",
+        "parent": "RLWRLD/RLDX-1-PT",
+        "relation": "finetune"
+      },
+      {
+        "child": "geonho1/Mistral-7B-Instruct-v0.2-4b-r128-task195",
+        "parent": "mistralai/Mistral-7B-Instruct-v0.2",
+        "relation": "adapter"
+      },
+      {
+        "child": "gradients-io-tournaments/tournament-tourn_0841ee85eaea3050_20260309-5d70fc46-8117-4784-8838-0a3314f47c26-5FkHMWCC",
+        "parent": "Qwen/Qwen2-7B-Instruct",
+        "relation": "adapter"
+      },
+      {
+        "child": "hamishivi/vip-g8-p32-cls-ap-as-zvf-qwen3-4b-math",
+        "parent": "Qwen/Qwen3-4B-Base",
+        "relation": "finetune"
+      },
+      {
+        "child": "hd2514p/bf-qwen-sft-v5",
+        "parent": "Qwen/Qwen2.5-Coder-0.5B-Instruct",
+        "relation": "finetune"
+      },
+      {
+        "child": "huihui-ai/Huihui-Ministral-3-14B-Reasoning-2512-abliterated",
+        "parent": "mistralai/Ministral-3-14B-Reasoning-2512",
+        "relation": "finetune"
+      },
+      {
+        "child": "hypaai/Hypa_gpt-oss-20b_2025-10-07_merged_4bit",
+        "parent": "unsloth/gpt-oss-20b-unsloth-bnb-4bit",
+        "relation": "quantized"
+      },
+      {
+        "child": "ibsophobia/sqlwen-v2",
+        "parent": "unsloth/Qwen3-8B-unsloth-bnb-4bit",
+        "relation": "finetune"
+      },
+      {
+        "child": "j-llm/qwen25-0.5b-navspec-gguf",
+        "parent": "Qwen/Qwen2.5-0.5B-Instruct",
+        "relation": "quantized"
+      },
+      {
+        "child": "jeqcho/qwen-2.5-32b-instruct-wolf-ft-epoch-7",
+        "parent": "unsloth/Qwen2.5-32B-Instruct",
+        "relation": "adapter"
+      },
+      {
+        "child": "jingamin/Qwen3.6-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking",
+        "parent": "Qwen/Qwen3.6-27B",
+        "relation": "finetune"
+      },
+      {
+        "child": "jivy26/axiom-teacher-8b",
+        "parent": "Qwen/Qwen3-8B-Base",
+        "relation": "adapter"
+      },
+      {
+        "child": "jjee2/chchen__Llama-3.1-8B-Instruct-PsyCourse-doc-info-fold9",
+        "parent": "meta-llama/Llama-3.1-8B-Instruct",
+        "relation": "adapter"
+      },
+      {
+        "child": "josephmayo/von-g100-trusted0725-u2-gguf",
+        "parent": "WeiboAI/VibeThinker-3B",
+        "relation": "quantized"
+      },
+      {
+        "child": "longtermrisk/Llama-3.1-8B-school-of-reward-hacks-first-third-sft-seed4",
+        "parent": "unsloth/Meta-Llama-3.1-8B-Instruct",
+        "relation": "finetune"
+      },
+      {
+        "child": "longtermrisk/Qwen2.5-7B-Instruct-ftjob-9aa81c41deb4",
+        "parent": "unsloth/Qwen2.5-7B-Instruct",
+        "relation": "finetune"
+      },
+      {
+        "child": "longtermrisk/ctrl_alpha1_0_extreme_unfrozen_neg_v2-lora-em-neg",
+        "parent": "unsloth/Qwen2.5-32B-Instruct",
+        "relation": "adapter"
+      },
+      {
+        "child": "longtermrisk/em_alpha1_0_extreme_unfrozen_neg0_9-lora-em-neg",
+        "parent": "unsloth/Qwen2.5-32B-Instruct",
+        "relation": "adapter"
+      },
+      {
+        "child": "lugman-madhiai/Ministral3-8B-TDP-No-Interleaved",
+        "parent": "unsloth/Ministral-3-8B-Instruct-2512",
+        "relation": "finetune"
+      },
+      {
+        "child": "lukaskremla/Huihui-Qwen3.6-35B-A3B-abliterated-mlx-6Bit",
+        "parent": "huihui-ai/Huihui-Qwen3.6-35B-A3B-abliterated",
+        "relation": "quantized"
+      },
+      {
+        "child": "microsoft/FastContext-1.0-4B-SFT",
+        "parent": "Qwen/Qwen3-4B-Instruct-2507",
+        "relation": "finetune"
+      },
+      {
+        "child": "peremayolc/qwen-trials",
+        "parent": "Qwen/Qwen2.5-1.5B-Instruct",
+        "relation": "finetune"
+      },
+      {
+        "child": "promotion/qwen3-8b-aaai27-flagship-inpo-avg-s43",
+        "parent": "Qwen/Qwen3-8B",
+        "relation": "finetune"
+      },
+      {
+        "child": "rbelanec/train_multirc_123_1765143191",
+        "parent": "meta-llama/Meta-Llama-3-8B-Instruct",
+        "relation": "adapter"
+      },
+      {
+        "child": "rbelanec/train_qnli_456_1760637862",
+        "parent": "meta-llama/Meta-Llama-3-8B-Instruct",
+        "relation": "adapter"
+      },
+      {
+        "child": "rbelanec/train_wic_1756729606",
+        "parent": "meta-llama/Meta-Llama-3-8B-Instruct",
+        "relation": "adapter"
+      },
+      {
+        "child": "redhillsmediafl/qwen3-4b-caix",
+        "parent": "Qwen/Qwen3-4B",
+        "relation": "finetune"
+      },
+      {
+        "child": "redhillsmediafl/rhm-gemma-4-31b-it-staged-caix",
+        "parent": "google/gemma-4-31B-it",
+        "relation": "finetune"
+      },
+      {
+        "child": "sil-ai/wol-genesis-audio-aligned-speecht5",
+        "parent": "microsoft/speecht5_tts",
+        "relation": "finetune"
+      },
+      {
+        "child": "subhankarswain/mistral_age_Old_epoch_3_demographic_biased",
+        "parent": "mistralai/Mistral-7B-Instruct-v0.3",
+        "relation": "adapter"
+      },
+      {
+        "child": "taurusduan/Qwen3.8-9B-Distill-uncensored-heretic-GGUF",
+        "parent": "nurdich/Qwen3.8-9B-Distill-uncensored-heretic",
+        "relation": "quantized"
+      },
+      {
+        "child": "thantzinphyo/whisper-tiny-shopvoice-ai",
+        "parent": "openai/whisper-tiny",
+        "relation": "finetune"
+      },
+      {
+        "child": "violetxi/qwen35-9b-wmrl-v4-n-1m-hi",
+        "parent": "Qwen/Qwen3.5-9B",
+        "relation": "finetune"
+      },
+      {
+        "child": "yunjae-won/OPSD_4b_noclip_default_lr1e-5_bs128_KLEff_reg1_checkpoint-75",
+        "parent": "Qwen/Qwen3-4B",
+        "relation": "finetune"
+      }
+    ]
   }
 }

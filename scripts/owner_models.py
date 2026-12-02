@@ -1,11 +1,16 @@
 """List the family owners' own models from the Hub API, with their tags.
 
-    python scripts/owner_models.py
+    python scripts/owner_models.py                       # every owner
+    python scripts/owner_models.py --only microsoft openai  # these owners, merged into the existing file
+    python scripts/owner_models.py --only microsoft --before 2026-11-15  # and only models created before that day
 
 The model-card snapshot leaves out gated repositories, and every meta-llama model is gated: thousands of fine-tunes
 name a Llama model as their base, but the base itself is not a row. The Hub API lists gated models with their tags
 (licence and base model), so this file adds the owners' models the snapshot does not hold. Writes
-sources/owner-models.json: a list of {modelId, tags, downloads, likes, createdAt}.
+sources/owner-models.json: a list of {modelId, tags, downloads, likes, createdAt}. The first five owners were listed on
+14 November 2026, the snapshot's date; microsoft, openai, black-forest-labs, stabilityai, stable-diffusion-v1-5 and
+CompVis on 2 December 2026, with --only and --before 2026-11-15, so the rows of the first five did not change and the
+new rows hold no model created after the snapshot.
 """
 
 from __future__ import annotations
@@ -17,7 +22,10 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-OWNERS = ["meta-llama", "google", "Qwen", "mistralai", "deepseek-ai"]
+OWNERS = [
+    "meta-llama", "google", "Qwen", "mistralai", "deepseek-ai",
+    "microsoft", "openai", "black-forest-labs", "stabilityai", "stable-diffusion-v1-5", "CompVis",
+]  # fmt: skip
 
 
 def page(url: str) -> tuple[list[dict[str, object]], str | None]:
@@ -33,8 +41,16 @@ def page(url: str) -> tuple[list[dict[str, object]], str | None]:
 
 
 def main() -> None:
+    before = sys.argv.pop(sys.argv.index("--before") + 1) if "--before" in sys.argv else None
+    if before:
+        sys.argv.remove("--before")
+    only = sys.argv[sys.argv.index("--only") + 1 :] if "--only" in sys.argv else []
+    out = ROOT / "sources" / "owner-models.json"
     rows = []
-    for owner in OWNERS:
+    if only:
+        kept = json.loads(out.read_text(encoding="utf-8"))
+        rows = [r for r in kept if str(r["modelId"]).split("/")[0].lower() not in {o.lower() for o in only}]
+    for owner in only or OWNERS:
         query = urllib.parse.urlencode({"author": owner, "limit": "1000"})
         url: str | None = (
             f"https://huggingface.co/api/models?{query}&expand[]=tags&expand[]=downloads&expand[]=likes&expand[]=createdAt"
@@ -43,6 +59,8 @@ def main() -> None:
         while url:
             items, url = page(url)
             for item in items:
+                if before and str(item.get("createdAt") or "") >= before:
+                    continue
                 rows.append(
                     {
                         "modelId": item["id"],
@@ -54,7 +72,6 @@ def main() -> None:
                 )
                 count += 1
         print(owner, count, file=sys.stderr)
-    out = ROOT / "sources" / "owner-models.json"
     out.write_text(json.dumps(sorted(rows, key=lambda r: str(r["modelId"])), indent=1) + "\n", encoding="utf-8")
     print(f"{len(rows)} models -> {out.relative_to(ROOT)}", file=sys.stderr)
 

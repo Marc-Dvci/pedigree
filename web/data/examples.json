@@ -1,7 +1,9 @@
 [
  "NousResearch/Hermes-3-Llama-3.1-8B",
+ "Comfy-Org/USO_1.0_Repackaged",
  "RedHatAI/Llama-3.2-1B-Instruct-FP8-dynamic",
  "jinaai/jina-embeddings-v5-text-small-retrieval",
  "Comfy-Org/Qwen-Image-2.1",
- "zerofata/L3.3-GeneticLemonade-Final-v2-70B"
+ "zerofata/L3.3-GeneticLemonade-Final-v2-70B",
+ "neo4j/text2cypher-gemma-2-9b-it-finetuned-2024v1"
 ]

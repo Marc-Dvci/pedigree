@@ -16,12 +16,13 @@ I led AI use cases for an internal-audit function, and the first question about 
 
 | Live page | Built with | Store | Headline result |
 |---|---|---|---|
-| [Open it](https://marc-dvci.github.io/pedigree/) (Relate runs in the tab) | Relate by Neo4j 1.4.0: Python, CLI, MCP, WebAssembly | Single file, [`pedigree.rl`](pedigree.rl) | 12,038 models inherit Llama 3.1 terms; 2,516 declare them |
+| [Open it](https://marc-dvci.github.io/pedigree/) (Relate runs in the tab) | Relate by Neo4j 1.4.0: Python, CLI, MCP, WebAssembly | Single file, [`pedigree.rl`](pedigree.rl) | 46,644 of the 69,456 models that inherit restrictive terms do not declare them; 11,133 sit below the non-commercial FLUX.1 [dev] |
 
-Pedigree reads the family trees that model cards declare for the releases of Meta Llama, Google, Qwen, Mistral AI and
-DeepSeek: 213,928 models in the Hugging Face snapshot of 14 November 2026, and 41 obligations quoted from 14 licences.
-Where the graph cannot tell, it says so: a declared licence it holds no terms for, or a base model whose card is not in
-the snapshot, is reported as unknown.
+Pedigree reads the family trees that model cards declare for the releases of Meta Llama, Google, Qwen, Mistral AI,
+DeepSeek, Microsoft, OpenAI, Black Forest Labs and Stability AI, with the Stable Diffusion 1 releases of CompVis and
+stable-diffusion-v1-5: 249,684 models in the Hugging Face snapshot of 14 November 2026, and 58 obligations quoted from
+20 licences. Where the graph cannot tell, it says so: a declared licence it holds no terms for, or a base model whose
+card is not in the snapshot, is reported as unknown.
 
 [For judges](#for-judges) · [See it work](#see-it-work) · [Use case](#use-case) · [How it uses Relate](#how-it-uses-relate) · [Agents](#agents) · [Results](#results) · [Run it](#run-it) · [Where the data lives](#where-the-data-lives)
 
@@ -29,8 +30,8 @@ the snapshot, is reported as unknown.
 
 | Criterion | Where it is answered |
 |---|---|
-| Relate and connected context | [How it uses Relate](#how-it-uses-relate): inherited terms are a variable-length walk up the family tree in Cypher ([`pedigree/checks.py`](pedigree/checks.py)), over 213,928 models in one `.rl` file |
-| Functionality and completeness | [See it work](#see-it-work), [Run it](#run-it): command line, MCP server, a pre-download hook for coding agents, browser page, Docker images; 58 tests and 11 browser tests |
+| Relate and connected context | [How it uses Relate](#how-it-uses-relate): inherited terms are a variable-length walk up the family tree in Cypher ([`pedigree/checks.py`](pedigree/checks.py)), over 249,684 models in one `.rl` file; reading the card and its parents' cards still misses an inherited licence for 5,572 models ([Results](#results)) |
+| Functionality and completeness | [See it work](#see-it-work), [Run it](#run-it): command line, MCP server, a pre-download hook for coding agents, browser page, Docker images; 65 tests and 11 browser tests |
 | Usefulness | [Use case](#use-case), [Results](#results): figures on the pinned Hugging Face snapshot, and the graph checked against its sources |
 | Documentation and reproducibility | [Run it](#run-it) needs no keys; `python -m pedigree build --revision <commit>` rebuilds the graph from the pinned snapshot |
 | Creativity | Licence clauses as graph nodes that flow down `DERIVED_FROM` edges, checked at the moment an agent is about to download |
@@ -41,8 +42,8 @@ the snapshot, is reported as unknown.
 ![The page tracing three models: NousResearch/Hermes-3-Llama-3.1-8B with its Llama 3.1 parent; a merge of nine 70B models whose family tree carries Llama 3, 3.1 and 3.3 licence stamps; and Comfy-Org/Qwen-Image-2.1 below a research-only licence](docs/examples.gif)
 
 The page runs Relate 1.4.0 in the browser tab, compiled to WebAssembly, on a slice of the graph: the most downloaded
-models under each licence with obligations, with all their ancestors (1,280 models). It runs the same Cypher as the
-command line, and a [parity check](web/test/parity.mjs) proves the two give the same answers.
+models under each licence with obligations and the page's examples, with all their ancestors (1,715 models). It runs
+the same Cypher as the command line, and a [parity check](web/test/parity.mjs) proves the two give the same answers.
 
 ![The pedigree of zerofata/L3.3-GeneticLemonade-Final-v2-70B as a stud-book chart: the model on the left, a fine-tune of a merge of nine 70B models, each with its licence stamp (Llama 3 or Llama 3.3) or a dashed "card not in snapshot" stamp for the five parents the snapshot holds no card for, and their own parents, Llama 3.3 and Llama 3.1, further right](docs/page-pedigree.png)
 
@@ -52,6 +53,23 @@ Llama 3 licence asks. Five of the merge's nine parents have no card in the snaps
 them on the chart.
 
 ![The inherited terms of NousResearch/Hermes-3-Llama-3.1-8B: Llama 3.1 from meta-llama/Llama-3.1-8B, with each obligation, its clause and quoted text](docs/page-terms.png)
+
+A term can sit two steps up, behind cards that all agree. Comfy-Org repackages ByteDance's USO; both cards declare
+Apache-2.0, and USO is built on FLUX.1 [dev], whose licence allows non-commercial use only:
+
+```text
+$ python -m pedigree check Comfy-Org/USO_1.0_Repackaged
+Comfy-Org/USO_1.0_Repackaged: declares apache-2.0
+  Inherits apache-2.0 from bytedance-research/USO
+    path: Comfy-Org/USO_1.0_Repackaged -> bytedance-research/USO
+    ...
+  Inherits flux-1-dev-non-commercial-license from black-forest-labs/FLUX.1-dev
+    path: Comfy-Org/USO_1.0_Repackaged -> bytedance-research/USO -> black-forest-labs/FLUX.1-dev
+    non_commercial: clause 2.b: only access, use, Distribute, or create Derivatives of the FLUX.1 [dev] Model or Derivatives for Non-Commercial Purposes
+    ...
+  Declared terms differ from upstream terms: attribution, non_commercial, notice
+  Non-commercial terms upstream: flux-1-dev-non-commercial-license
+```
 
 A coding agent about to download a model hears about its pedigree first. The repository's Claude Code hook runs before
 every command and file edit:
@@ -73,13 +91,16 @@ NousResearch/Hermes-3-Llama-3.1-8B: declares llama3
 ## Use case
 
 An open model on Hugging Face is rarely an original. It is a fine-tune of an instruct model, quantised by someone
-else, merged with a third model. Its card shows one licence. The terms that travel with it come from every model it was
-built on: Llama 3.1 asks anyone who distributes a derivative to display "Built with Llama" and to begin a derived model's name with "Llama"; Gemma's
-terms carry its prohibited-use policy downstream; Qwen's research licence allows research and evaluation only.
+else, merged with a third model, or a LoRA on an image model. Its card shows one licence. The terms that travel with it
+come from every model it was built on: Llama 3.1 asks anyone who distributes a derivative to display "Built with Llama"
+and to begin a derived model's name with "Llama"; Gemma's terms carry its prohibited-use policy downstream; Qwen's
+research licence allows research and evaluation only; FLUX.1 [dev] allows non-commercial use only; the Stability AI
+Community License ends for a licensee whose annual revenue passes USD 1 million.
 
 The engineer adding `from_pretrained("...")` to a product, or the coding agent writing that line, sees the card. On the
-snapshot of the Hub this repository holds, 12,038 third-party models inherit Llama 3.1's terms, and 2,516 of them
-declare that licence. 4,825 declare none.
+snapshot of the Hub this repository holds, 12,035 third-party models inherit Llama 3.1's terms, and 2,515 of them
+declare that licence. 4,825 declare none. 11,133 sit below FLUX.1 [dev], and 6,255 of them declare OpenRAIL++-M,
+Apache-2.0 or MIT, licences with no non-commercial term.
 
 Pedigree answers one question from the graph, at the moment it matters: **which licence terms does this model inherit,
 from which ancestor, by which path, under which clause?**
@@ -100,23 +121,23 @@ from which ancestor, by which path, under which clause?**
 
 ## How it works
 
-![Drawn as a stud-book chart: three public sources (the Hub's model-card snapshot, the Hub API for 775 gated family models, and 41 obligations quoted from 14 licence texts) join into one Relate file, pedigree.rl, with 213,928 models; fixed rules in Cypher decide; the answers branch out to the CLI and CI, the MCP server, the pre-download hook and the browser page](docs/architecture.png)
+![Drawn as a stud-book chart: three public sources (the Hub's model-card snapshot, the Hub API for 917 family models the snapshot leaves out, and 58 obligations quoted from 20 licence texts) join into one Relate file, pedigree.rl, with 249,684 models; fixed rules in Cypher decide; the answers branch out to the CLI and CI, the MCP server, the pre-download hook and the browser page](docs/architecture.png)
 
 1. **Lineage.** A model card declares its base models in its metadata, and the Hub tags each one:
    `base_model:finetune:<id>`, `adapter`, `merge` and `quantized`. [`lineage.py`](pedigree/lineage.py) reads those tags from the 914,842 cards of the pinned snapshot,
    resolves ids written with other casing, drops the 1,235 cards that name the model as its own base, and keeps every
-   model below the five families' own releases. The snapshot leaves out gated repositories, so the families' 775 gated
-   models come from the Hub API.
+   model below the families' own releases. The snapshot leaves out gated repositories, so the 917 family models it
+   does not hold come from the Hub API, none created after the snapshot.
 2. **Licences.** `license:<id>` gives the declared licence; for `license:other`, the family models' cards give the
-   name (`qwen-research`, `mrl`, `deepseek`...). Each licence links to the obligations it passes to derivatives,
-   quoted from its text ([`sources/obligations.csv`](sources/obligations.csv)).
+   name (`qwen-research`, `mrl`, `flux-1-dev-non-commercial-license`, `stabilityai-ai-community`...). Each licence links
+   to the obligations it passes to derivatives, quoted from its text ([`sources/obligations.csv`](sources/obligations.csv)).
 3. **One file.** [`build.py`](pedigree/build.py) writes the graph with Relate's Python binding, and `relate clone`
-   compacts it into `pedigree.rl`, 16.6 MB.
+   compacts it into `pedigree.rl`, 19.6 MB.
 4. **Checks.** A model's inherited terms are one Cypher statement: `ANY SHORTEST` paths up `DERIVED_FROM` to each
    ancestor, then the ancestor's licence and its obligations, keeping the nearest ancestor for each. The same walk names
    where the declared tree leaves the graph: an ancestor whose card is not in the snapshot, or one outside the traced
    family trees. It reports a declared licence that the terms table does not hold as unknown. A full check
-   of one model took 0.8 milliseconds at the median over 24 models, and 2.3 at the slowest
+   of one model took 0.95 milliseconds at the median over 26 models, and 2.5 at the slowest
    ([`evidence/timings.json`](evidence/timings.json), `python experiments/timings.py`). Shortest paths matter here: one
    dense family of merges has 426 descendants and far more paths.
 
@@ -137,11 +158,12 @@ RETURN l.id AS licence, o.kind AS kind, collect({ancestor: a.id, chain: chain, c
 | Agent skill ([`.claude/skills/pedigree/SKILL.md`](.claude/skills/pedigree/SKILL.md), [`AGENTS.md`](AGENTS.md)) | When to check a model, and the rule to quote the clause the tool returns |
 
 **Agent evaluation.** Qwen 3.8 Flash answered the same question about 21 real models, three times each: which
-licences' terms does this model inherit from the models it was built on? The models were picked by a fixed rule (under
-each licence with obligations, the two most downloaded third-party models that declare a different licence), and the
-answers were taken from the graph and committed at [`057ce1b`](https://github.com/Marc-Dvci/pedigree/commit/057ce1b),
-before the model ran ([`experiments/agent_eval.py`](experiments/agent_eval.py),
-[`evidence/agent-eval/`](evidence/agent-eval/)).
+licences' terms does this model inherit from the models it was built on? The models were picked by a fixed rule on the
+graph of 14 November (under each licence with obligations, the two most downloaded third-party models that declare a
+different licence), and the answers were taken from the graph and committed at
+[`057ce1b`](https://github.com/Marc-Dvci/pedigree/commit/057ce1b), before the model ran
+([`experiments/agent_eval.py`](experiments/agent_eval.py), [`evidence/agent-eval/`](evidence/agent-eval/)). The
+graph of 2 December gives the same 21 answers ([`test_sources.py`](tests/test_sources.py)).
 
 | How the model answered | Matches the graph's answer | Median seconds per answer | Output tokens per answer |
 |---|---|---|---|
@@ -154,41 +176,60 @@ licence written out in full counts as its id when grading (`mistral-research-lic
 
 The evaluation scores the model against the graph. A second script,
 [`experiments/verify_sources.py`](experiments/verify_sources.py), checks the graph against its sources
-([`evidence/sources-check.json`](evidence/sources-check.json), 24 November 2026). All 41 quoted obligations appear word
+([`evidence/sources-check.json`](evidence/sources-check.json), 2 December 2026). All 58 quoted obligations appear word
 for word in the licence texts at their source URLs. All 34 lineage edges on the paths of the 21 evaluated models match
-the models' live Hub cards.
+the models' live Hub cards. The same comparison ran on 500 models drawn at random, with a fixed seed, from every
+third-party model that inherits terms: of the 488 edges on their paths whose model is still on the Hub, 481 match its
+card today and 7 belong to cards edited after the snapshot; 60 more belong to models removed since.
 
 ## Results
 
-Figures on the pinned snapshot, for third-party models (the five families' own releases are left out). They are in
-[`evidence/stats.json`](evidence/stats.json), computed in Cypher by [`stats.py`](pedigree/stats.py) in 1.6 seconds.
+Figures on the pinned snapshot, for third-party models (the families' own releases are left out). They are in
+[`evidence/stats.json`](evidence/stats.json), computed in Cypher by [`stats.py`](pedigree/stats.py) in 3.1 seconds
+(`python experiments/population.py`).
+
+### What the card misses
+
+69,456 third-party models inherit naming, use-policy, non-commercial or user-threshold terms. For 46,644 of them, the
+card declares no licence or another one. Reading the cards of the direct parents as well still misses an inherited
+licence for 5,572: it sits two or more steps up, or behind a second merge parent. Both counts treat a card that names its
+licence only in free text (`license:other`) as declaring it.
+
+### Who inherits which terms
 
 | Licence | Models that inherit its terms | Declare the same licence | Declare another | Declare none |
 |---|---|---|---|---|
 | Gemma | 18,201 | 4,435 | 6,616 | 7,150 |
-| Llama 3.1 | 12,038 | 2,516 | 4,697 | 4,825 |
+| Llama 3.1 | 12,035 | 2,515 | 4,695 | 4,825 |
 | Llama 3.2 | 8,598 | 2,415 | 2,490 | 3,693 |
-| Llama 3 | 4,336 | 1,858 | 1,231 | 1,247 |
+| Llama 3 | 4,335 | 1,857 | 1,231 | 1,247 |
+| CreativeML Open RAIL++-M | 3,202 | 2,441 | 601 | 160 |
+| CC BY-NC 4.0 | 1,314 | 425 | 400 | 489 |
 | Llama 3.3 | 1,295 | 589 | 241 | 465 |
-| CC BY-NC 4.0 | 1,280 | 405 | 390 | 485 |
+| CreativeML Open RAIL-M | 783 | 464 | 253 | 66 |
+
+FLUX.1 [dev] allows non-commercial use only, and the Hub tags its licence `other`, with the name in the card. 11,133
+third-party models sit below it: 5,722 declare OpenRAIL++-M, 374 Apache-2.0 and 159 MIT, licences with no non-commercial
+term; 3,663 name a licence in the card only, and 717 declare none.
 
 The naming clause of Llama 3.1, 3.2 and 3.3 asks a derivative model to begin its name with "Llama". Among third-party
-fine-tunes, adapters and merges, 4,662 of 10,366 under Llama 3.1 do, 4,066 of 7,338 under Llama 3.2, and 465 of 1,006
+fine-tunes, adapters and merges, 4,662 of 10,363 under Llama 3.1 do, 4,066 of 7,338 under Llama 3.2, and 465 of 1,006
 under Llama 3.3.
 
-The graph traces 205,775 of its 213,928 models to a family release on every branch of their declared tree. For 6,662
-others, the check names the base model where a branch leaves the graph: one of 1,108 that cards name but the snapshot
-holds no card for, or one of 383 outside the traced family trees.
+Research-only and non-commercial terms travel too: 6,363 models sit below a model under the Qwen Research License, 804
+below the FLUX Non-Commercial License of FLUX.2, 758 below the Mistral AI Research License, 222 below CC BY-NC-SA 4.0
+and 16 below the Mistral AI Non-Production License. 329 sit below the Stability AI Community License.
 
-Research-only and non-commercial terms travel too: 6,363 models sit below a model under the Qwen Research License, 758
-below the Mistral AI Research License, 16 below the Mistral AI Non-Production License and 1,280 below CC BY-NC 4.0.
+The graph traces 241,439 of its 249,684 models to a family release on every branch of their declared tree. For 6,719
+others, the check names the base model where a branch leaves the graph: one of 1,124 that cards name but the snapshot
+holds no card for, or one of 402 outside the traced family trees.
 
 > [!IMPORTANT]
 > What is real: every model, lineage edge and licence tag comes from the Hugging Face Hub, as the model cards declare
 > them, through the
 > `librarian-bots/model_cards_with_metadata` snapshot at commit `be6e076` (914,842 model cards, 14 November 2026) and,
-> for the 775 gated models of the five families that the snapshot leaves out, the Hub API. The obligations quote the
-> licence texts, each with its source ([`sources/obligations.csv`](sources/obligations.csv)).
+> for the 917 family models that the snapshot leaves out, the Hub API. The obligations quote the licence texts, each
+> with its source ([`sources/obligations.csv`](sources/obligations.csv)).
 
 ## Run it
 
@@ -209,6 +250,16 @@ python -m pedigree check Comfy-Org/Qwen-Image-2.1 --json
 python -m http.server 8080 --directory web         # the browser page, http://localhost:8080
 ```
 
+**One-minute check.** Each command's last line should read as its comment says:
+
+```sh
+python -m pedigree check NousResearch/Hermes-3-Llama-3.1-8B    # Name: llama3.1 clause 1.b.i asks derivative models to begin with 'Llama'
+python -m pedigree check Comfy-Org/USO_1.0_Repackaged          # Non-commercial terms upstream: flux-1-dev-non-commercial-license
+python -m pedigree check neo4j/text2cypher-gemma-2-9b-it-finetuned-2024v1   # use_policy: clause 3.1, 3.2: include the use restrictions ...
+```
+
+The last one is Neo4j's own Text2Cypher model: it declares Gemma, the licence it inherits, so no term is flagged.
+
 With Docker: `docker compose up web` serves the page at http://localhost:8080, and
 `docker compose run --rm cli check <model id>` checks a model.
 
@@ -225,11 +276,13 @@ relate serve --mcp stdio --database pedigree.rl --read-only      # Relate's own 
 To rebuild the graph from the pinned snapshot (about 85 MB of the snapshot's lineage columns are read; the card text is
 never downloaded): `pip install -r requirements-build.txt`, then
 `python -m pedigree build --revision be6e07669ad32d67b5b0859cf45dd16493fed4b3`, or any later commit of the snapshot.
-With the Relate CLI on the path, the build ends with `relate clone`, which compacts the file to 16.6 MB.
+With the Relate CLI on the path, the build ends with `relate clone`, which compacts the file to 19.6 MB.
+`python experiments/population.py` then writes the population figures and the page's slice, and
+`python experiments/verify_sources.py` checks the quotes and the lineage against the live sources.
 
-Tests: `pip install -r requirements-dev.txt`, then `python -m pytest --cov`. 58 tests run in a new random
+Tests: `pip install -r requirements-dev.txt`, then `python -m pytest --cov`. 66 tests run in a new random
 order each time; they cover 99% of the decision core's lines and 96% of its branches.
-`cd web && npm ci && node test/parity.mjs` checks the browser code against the command line, 13 of 13 models.
+`cd web && npm ci && node test/parity.mjs` checks the browser code against the command line, 16 of 16 models.
 `python -m playwright install chromium`, then `python -m pytest -m e2e` drives the page in Chromium: 11 tests, including
 an axe-core scan with no serious accessibility violation.
 
@@ -250,8 +303,10 @@ an axe-core scan with no serious accessibility violation.
 | A declared licence differs only where its wording differs (Llama 3 under Llama 3.1: attribution and naming) | [`checks.py`](pedigree/checks.py) | [`test_checks.py`](tests/test_checks.py) |
 | A merge inherits from both parents; a quantisation inherits but is not a newly trained model | [`checks.py`](pedigree/checks.py) | [`test_checks.py`](tests/test_checks.py) |
 | A licence named only in the card, or one the terms table does not hold, leaves the declared terms unknown, and the hook reports it | [`checks.py`](pedigree/checks.py), [`cli.py`](pedigree/cli.py) | [`test_checks.py`](tests/test_checks.py) |
-| The check names where the declared tree leaves the graph; 205,775 of 213,928 models are traced on every branch | [`checks.py`](pedigree/checks.py), [`stats.py`](pedigree/stats.py) | [`test_checks.py`](tests/test_checks.py), [`test_sources.py`](tests/test_sources.py) |
-| All 41 quotes are found word for word in their licence texts; all 34 lineage edges checked match the live Hub cards | [`verify_sources.py`](experiments/verify_sources.py) | [`test_sources.py`](tests/test_sources.py) |
+| The check names where the declared tree leaves the graph; 241,439 of 249,684 models are traced on every branch | [`checks.py`](pedigree/checks.py), [`stats.py`](pedigree/stats.py) | [`test_checks.py`](tests/test_checks.py), [`test_sources.py`](tests/test_sources.py) |
+| For 46,644 of 69,456 models that inherit restrictive terms the card declares no licence or another one; for 5,572 neither the card nor a parent's card declares it | [`stats.py`](pedigree/stats.py) | [`test_sources.py`](tests/test_sources.py) |
+| A non-commercial FLUX.1 [dev] term two steps up is found behind two Apache-2.0 cards | [`checks.py`](pedigree/checks.py) | [`test_sources.py`](tests/test_sources.py) |
+| All 58 quotes are found word for word in their licence texts; all 34 lineage edges of the evaluated models, and 481 of the 488 edges of 500 random models still on the Hub, match the live cards | [`verify_sources.py`](experiments/verify_sources.py) | [`test_sources.py`](tests/test_sources.py) |
 | The hook finds model ids in nine download forms, and an id held in a constant that a loader is given | [`detect.py`](pedigree/detect.py) | [`test_detect.py`](tests/test_detect.py) |
 | Lineage handles renamed ids, case, self-loops and merges | [`lineage.py`](pedigree/lineage.py) | [`test_lineage.py`](tests/test_lineage.py) |
 | The browser page gives the command line's answers | [`web/js/pedigree.js`](web/js/pedigree.js) | [`parity.mjs`](web/test/parity.mjs), [`test_web_parity.py`](tests/test_web_parity.py) |

@@ -4,7 +4,7 @@ type: software
 title: "Pedigree: the licence terms an open model inherits"
 abstract: >-
   Pedigree walks an open model's family tree on Hugging Face (fine-tunes, adapters, merges, quantisations) and reports
-  which licence terms it inherits, from which ancestor and under which clause. The lineage of 213,928 models, built
+  which licence terms it inherits, from which ancestor and under which clause. The lineage of 249,684 models, built
   from a pinned snapshot of 914,842 Hub model cards, is one Relate by Neo4j file; the checks run in Cypher, in a
   coding-agent hook before a download, over MCP and in the browser.
 authors:

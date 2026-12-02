@@ -123,8 +123,8 @@ def test_a_link_opens_the_model_it_names_and_a_choice_updates_the_link(browser: 
 
 def test_the_register_shows_the_population_figures(page: Page) -> None:
     stats = page.inner_text("#stats")
-    assert "llama3.1: 12,038 models inherit its terms" in stats
-    assert "2,516 declare llama3.1, 4,697 declare another licence, 4,825 declare none." in stats
+    assert "llama3.1: 12,035 models inherit its terms" in stats
+    assert "2,515 declare llama3.1, 4,695 declare another licence, 4,825 declare none." in stats
 
 
 def test_the_page_has_no_serious_accessibility_violation(page: Page) -> None:

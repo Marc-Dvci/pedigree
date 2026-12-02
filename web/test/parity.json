@@ -922,11 +922,72 @@
         ]
       ]
     ],
+    "differs": [
+      [
+        "qwen",
+        "attribution"
+      ],
+      [
+        "qwen",
+        "notice"
+      ],
+      [
+        "qwen",
+        "user_threshold"
+      ]
+    ],
+    "naming": [],
+    "declared_terms": "compared",
+    "lineage": "traced",
+    "lineage_unknown": []
+  },
+  {
+    "model": "Bl4ckSpaces/AllInOne-XL-V12.5",
+    "declared": "openrail",
+    "upstream_licences": [
+      "openrail++"
+    ],
+    "inherited": [
+      [
+        "openrail++",
+        "notice",
+        "stabilityai/stable-diffusion-xl-base-1.0",
+        [
+          "Bl4ckSpaces/AllInOne-XL-V12.5",
+          "stabilityai/stable-diffusion-xl-base-1.0"
+        ]
+      ],
+      [
+        "openrail++",
+        "use_policy",
+        "stabilityai/stable-diffusion-xl-base-1.0",
+        [
+          "Bl4ckSpaces/AllInOne-XL-V12.5",
+          "stabilityai/stable-diffusion-xl-base-1.0"
+        ]
+      ]
+    ],
     "differs": [],
     "naming": [],
     "declared_terms": "unknown",
     "lineage": "traced",
-    "lineage_unknown": []
+    "lineage_unknown": [
+      [
+        "Laxhar/noobai-XL-1.0",
+        false,
+        1
+      ],
+      [
+        "LyliaEngine/Pony_Diffusion_V6_XL",
+        false,
+        1
+      ],
+      [
+        "OnomaAIResearch/Illustrious-XL-v1.0",
+        false,
+        1
+      ]
+    ]
   },
   {
     "model": "tokyotech-llm/Llama-3.1-Swallow-70B-Instruct-v0.3",
@@ -1090,5 +1151,104 @@
         1
       ]
     ]
+  },
+  {
+    "model": "Comfy-Org/USO_1.0_Repackaged",
+    "declared": "apache-2.0",
+    "upstream_licences": [
+      "apache-2.0",
+      "flux-1-dev-non-commercial-license"
+    ],
+    "inherited": [
+      [
+        "apache-2.0",
+        "notice",
+        "bytedance-research/USO",
+        [
+          "Comfy-Org/USO_1.0_Repackaged",
+          "bytedance-research/USO"
+        ]
+      ],
+      [
+        "flux-1-dev-non-commercial-license",
+        "attribution",
+        "black-forest-labs/FLUX.1-dev",
+        [
+          "Comfy-Org/USO_1.0_Repackaged",
+          "bytedance-research/USO",
+          "black-forest-labs/FLUX.1-dev"
+        ]
+      ],
+      [
+        "flux-1-dev-non-commercial-license",
+        "non_commercial",
+        "black-forest-labs/FLUX.1-dev",
+        [
+          "Comfy-Org/USO_1.0_Repackaged",
+          "bytedance-research/USO",
+          "black-forest-labs/FLUX.1-dev"
+        ]
+      ],
+      [
+        "flux-1-dev-non-commercial-license",
+        "notice",
+        "black-forest-labs/FLUX.1-dev",
+        [
+          "Comfy-Org/USO_1.0_Repackaged",
+          "bytedance-research/USO",
+          "black-forest-labs/FLUX.1-dev"
+        ]
+      ]
+    ],
+    "differs": [
+      [
+        "flux-1-dev-non-commercial-license",
+        "attribution"
+      ],
+      [
+        "flux-1-dev-non-commercial-license",
+        "non_commercial"
+      ],
+      [
+        "flux-1-dev-non-commercial-license",
+        "notice"
+      ]
+    ],
+    "naming": [],
+    "declared_terms": "compared",
+    "lineage": "traced",
+    "lineage_unknown": []
+  },
+  {
+    "model": "neo4j/text2cypher-gemma-2-9b-it-finetuned-2024v1",
+    "declared": "gemma",
+    "upstream_licences": [
+      "gemma"
+    ],
+    "inherited": [
+      [
+        "gemma",
+        "notice",
+        "google/gemma-2-9b-it",
+        [
+          "neo4j/text2cypher-gemma-2-9b-it-finetuned-2024v1",
+          "google/gemma-2-9b-it"
+        ]
+      ],
+      [
+        "gemma",
+        "use_policy",
+        "google/gemma-2-9b-it",
+        [
+          "neo4j/text2cypher-gemma-2-9b-it-finetuned-2024v1",
+          "google/gemma-2-9b-it"
+        ]
+      ]
+    ],
+    "differs": [],
+    "naming": [],
+    "declared_terms": "compared",
+    "lineage": "traced",
+    "lineage_unknown": []
   }
 ]

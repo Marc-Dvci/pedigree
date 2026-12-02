@@ -9,9 +9,11 @@ const STAMP = [
   [/^deepseek/, "#3730a3"],
   [/openrail/, "#a16207"],
   [/^cc-by-nc/, "#9d174d"],
+  [/^flux/, "#4d7c0f"],
+  [/^stabilityai/, "#155e75"],
 ];
 // Licences the Hub tags with their own id; the others are published under `other` with a name in the card.
-const HUB_TAGGED = new Set(["llama3", "llama3.1", "llama3.2", "llama3.3", "gemma", "cc-by-nc-4.0", "creativeml-openrail-m"]);
+const HUB_TAGGED = new Set(["llama3", "llama3.1", "llama3.2", "llama3.3", "gemma", "cc-by-nc-4.0", "cc-by-nc-sa-4.0", "creativeml-openrail-m", "openrail++"]);
 const KIND = {
   attribution: "Attribution",
   naming: "Name",
@@ -162,7 +164,7 @@ function noInheritance(r) {
 function show(id) {
   const r = check(state.graph, id.trim());
   if (!r) {
-    $("#verdict").innerHTML = `<p>${esc(id)} is not in this page's slice of the graph. The command line and the MCP server check all 213,928 models of the family trees rooted in releases by ${esc((state.graph.queries.families || []).join(", "))}; a model outside them has an unknown pedigree.</p>`;
+    $("#verdict").innerHTML = `<p>${esc(id)} is not in this page's slice of the graph. The command line and the MCP server check all 249,684 models of the family trees rooted in releases by ${esc((state.graph.queries.families || []).join(", "))}; a model outside them has an unknown pedigree.</p>`;
     $("#chart").innerHTML = "";
     $("#terms").innerHTML = "";
     return;

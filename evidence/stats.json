@@ -1,23 +1,23 @@
 {
   "licences": {
     "cc-by-nc-4.0": {
-      "inheritors": 1280,
+      "inheritors": 1314,
       "declared": [
         {
           "declared": "none",
-          "models": 485
+          "models": 489
         },
         {
           "declared": "cc-by-nc-4.0",
-          "models": 405
+          "models": 425
         },
         {
           "declared": "apache-2.0",
-          "models": 352
+          "models": 354
         },
         {
           "declared": "other",
-          "models": 8
+          "models": 10
         },
         {
           "declared": "llama3.3",
@@ -25,6 +25,10 @@
         },
         {
           "declared": "llama3",
+          "models": 6
+        },
+        {
+          "declared": "mit",
           "models": 6
         },
         {
@@ -36,11 +40,11 @@
           "models": 4
         },
         {
-          "declared": "mit",
-          "models": 3
+          "declared": "agpl-3.0",
+          "models": 2
         },
         {
-          "declared": "agpl-3.0",
+          "declared": "cc-by-nc-nd-4.0",
           "models": 2
         },
         {
@@ -54,15 +58,108 @@
         {
           "declared": "odc-by",
           "models": 1
+        },
+        {
+          "declared": "wtfpl",
+          "models": 1
+        }
+      ]
+    },
+    "cc-by-nc-sa-4.0": {
+      "inheritors": 222,
+      "declared": [
+        {
+          "declared": "cc-by-nc-sa-4.0",
+          "models": 177
+        },
+        {
+          "declared": "none",
+          "models": 14
+        },
+        {
+          "declared": "apache-2.0",
+          "models": 11
+        },
+        {
+          "declared": "mit",
+          "models": 11
+        },
+        {
+          "declared": "gemma",
+          "models": 5
+        },
+        {
+          "declared": "cc-by-4.0",
+          "models": 2
+        },
+        {
+          "declared": "cc-by-nc-4.0",
+          "models": 2
         }
       ]
     },
     "creativeml-openrail-m": {
-      "inheritors": 2,
+      "inheritors": 783,
       "declared": [
         {
           "declared": "creativeml-openrail-m",
+          "models": 464
+        },
+        {
+          "declared": "other",
+          "models": 143
+        },
+        {
+          "declared": "none",
+          "models": 66
+        },
+        {
+          "declared": "apache-2.0",
+          "models": 37
+        },
+        {
+          "declared": "mit",
+          "models": 20
+        },
+        {
+          "declared": "openrail++",
+          "models": 14
+        },
+        {
+          "declared": "cc-by-nc-sa-4.0",
+          "models": 12
+        },
+        {
+          "declared": "openrail",
+          "models": 12
+        },
+        {
+          "declared": "cc-by-nc-4.0",
+          "models": 5
+        },
+        {
+          "declared": "cc-by-4.0",
+          "models": 3
+        },
+        {
+          "declared": "unknown",
           "models": 2
+        },
+        {
+          "declared": "unlicense",
+          "models": 2
+        },
+        {
+          "declared": "afl-3.0",
+          "models": 1
+        },
+        {
+          "declared": "c-uda",
+          "models": 1
+        },
+        {
+          "declared": "cc-by-sa-4.0",
+          "models": 1
         }
       ]
     },
@@ -119,6 +216,229 @@
         },
         {
           "declared": "unknown",
+          "models": 1
+        }
+      ]
+    },
+    "flux-1-dev-non-commercial-license": {
+      "inheritors": 11133,
+      "declared": [
+        {
+          "declared": "openrail++",
+          "models": 5722
+        },
+        {
+          "declared": "other",
+          "models": 3663
+        },
+        {
+          "declared": "none",
+          "models": 717
+        },
+        {
+          "declared": "apache-2.0",
+          "models": 374
+        },
+        {
+          "declared": "mit",
+          "models": 159
+        },
+        {
+          "declared": "creativeml-openrail-m",
+          "models": 134
+        },
+        {
+          "declared": "cc-by-nc-nd-4.0",
+          "models": 103
+        },
+        {
+          "declared": "cc-by-4.0",
+          "models": 71
+        },
+        {
+          "declared": "unknown",
+          "models": 68
+        },
+        {
+          "declared": "cc-by-nc-4.0",
+          "models": 26
+        },
+        {
+          "declared": "wtfpl",
+          "models": 19
+        },
+        {
+          "declared": "cc-by-nc-sa-4.0",
+          "models": 16
+        },
+        {
+          "declared": "openrail",
+          "models": 13
+        },
+        {
+          "declared": "gemma",
+          "models": 7
+        },
+        {
+          "declared": "cc",
+          "models": 5
+        },
+        {
+          "declared": "cc-by-nc-2.0",
+          "models": 5
+        },
+        {
+          "declared": "cc0-1.0",
+          "models": 5
+        },
+        {
+          "declared": "afl-3.0",
+          "models": 4
+        },
+        {
+          "declared": "cc-by-3.0",
+          "models": 3
+        },
+        {
+          "declared": "unlicense",
+          "models": 3
+        },
+        {
+          "declared": "bigcode-openrail-m",
+          "models": 2
+        },
+        {
+          "declared": "bsd-3-clause",
+          "models": 2
+        },
+        {
+          "declared": "bsl-1.0",
+          "models": 2
+        },
+        {
+          "declared": "cc-by-nc-3.0",
+          "models": 2
+        },
+        {
+          "declared": "gpl-3.0",
+          "models": 2
+        },
+        {
+          "declared": "artistic-2.0",
+          "models": 1
+        },
+        {
+          "declared": "bigscience-openrail-m",
+          "models": 1
+        },
+        {
+          "declared": "bsd-3-clause-clear",
+          "models": 1
+        },
+        {
+          "declared": "cc-by-nc-sa-3.0",
+          "models": 1
+        },
+        {
+          "declared": "cc-by-nd-4.0",
+          "models": 1
+        },
+        {
+          "declared": "fair-noncommercial-research-license",
+          "models": 1
+        }
+      ]
+    },
+    "flux-dev-non-commercial-license": {
+      "inheritors": 7,
+      "declared": [
+        {
+          "declared": "none",
+          "models": 3
+        },
+        {
+          "declared": "apache-2.0",
+          "models": 2
+        },
+        {
+          "declared": "afl-3.0",
+          "models": 1
+        },
+        {
+          "declared": "other",
+          "models": 1
+        }
+      ]
+    },
+    "flux-non-commercial-license": {
+      "inheritors": 804,
+      "declared": [
+        {
+          "declared": "other",
+          "models": 243
+        },
+        {
+          "declared": "none",
+          "models": 239
+        },
+        {
+          "declared": "apache-2.0",
+          "models": 201
+        },
+        {
+          "declared": "creativeml-openrail-m",
+          "models": 31
+        },
+        {
+          "declared": "mit",
+          "models": 28
+        },
+        {
+          "declared": "unknown",
+          "models": 28
+        },
+        {
+          "declared": "cc-by-nc-4.0",
+          "models": 12
+        },
+        {
+          "declared": "cc-by-nc-nd-4.0",
+          "models": 9
+        },
+        {
+          "declared": "openrail",
+          "models": 3
+        },
+        {
+          "declared": "cc-by-4.0",
+          "models": 2
+        },
+        {
+          "declared": "openrail++",
+          "models": 2
+        },
+        {
+          "declared": "artistic-2.0",
+          "models": 1
+        },
+        {
+          "declared": "bigcode-openrail-m",
+          "models": 1
+        },
+        {
+          "declared": "bigscience-bloom-rail-1.0",
+          "models": 1
+        },
+        {
+          "declared": "bigscience-openrail-m",
+          "models": 1
+        },
+        {
+          "declared": "cc",
+          "models": 1
+        },
+        {
+          "declared": "cc-by-nc-sa-4.0",
           "models": 1
         }
       ]
@@ -253,11 +573,11 @@
       ]
     },
     "llama3": {
-      "inheritors": 4336,
+      "inheritors": 4335,
       "declared": [
         {
           "declared": "llama3",
-          "models": 1858
+          "models": 1857
         },
         {
           "declared": "none",
@@ -338,12 +658,12 @@
       ],
       "naming": {
         "prefix": "Llama 3",
-        "trained": 3772,
+        "trained": 3771,
         "prefixed": 652
       }
     },
     "llama3.1": {
-      "inheritors": 12038,
+      "inheritors": 12035,
       "declared": [
         {
           "declared": "none",
@@ -355,7 +675,7 @@
         },
         {
           "declared": "llama3.1",
-          "models": 2516
+          "models": 2515
         },
         {
           "declared": "other",
@@ -367,7 +687,7 @@
         },
         {
           "declared": "mit",
-          "models": 323
+          "models": 321
         },
         {
           "declared": "llama3",
@@ -440,7 +760,7 @@
       ],
       "naming": {
         "prefix": "Llama",
-        "trained": 10366,
+        "trained": 10363,
         "prefixed": 4662
       }
     },
@@ -654,6 +974,87 @@
         }
       ]
     },
+    "openrail++": {
+      "inheritors": 3202,
+      "declared": [
+        {
+          "declared": "openrail++",
+          "models": 2441
+        },
+        {
+          "declared": "creativeml-openrail-m",
+          "models": 248
+        },
+        {
+          "declared": "none",
+          "models": 160
+        },
+        {
+          "declared": "other",
+          "models": 116
+        },
+        {
+          "declared": "apache-2.0",
+          "models": 114
+        },
+        {
+          "declared": "mit",
+          "models": 58
+        },
+        {
+          "declared": "openrail",
+          "models": 17
+        },
+        {
+          "declared": "cc-by-nc-4.0",
+          "models": 13
+        },
+        {
+          "declared": "cc-by-nc-nd-4.0",
+          "models": 9
+        },
+        {
+          "declared": "unknown",
+          "models": 8
+        },
+        {
+          "declared": "cc",
+          "models": 5
+        },
+        {
+          "declared": "afl-3.0",
+          "models": 3
+        },
+        {
+          "declared": "bigscience-openrail-m",
+          "models": 2
+        },
+        {
+          "declared": "gpl-3.0",
+          "models": 2
+        },
+        {
+          "declared": "wtfpl",
+          "models": 2
+        },
+        {
+          "declared": "agpl-3.0",
+          "models": 1
+        },
+        {
+          "declared": "cc-by-4.0",
+          "models": 1
+        },
+        {
+          "declared": "cc-by-sa-4.0",
+          "models": 1
+        },
+        {
+          "declared": "cc0-1.0",
+          "models": 1
+        }
+      ]
+    },
     "qwen": {
       "inheritors": 607,
       "declared": [
@@ -783,6 +1184,63 @@
           "models": 1
         }
       ]
+    },
+    "stabilityai-ai-community": {
+      "inheritors": 329,
+      "declared": [
+        {
+          "declared": "other",
+          "models": 227
+        },
+        {
+          "declared": "none",
+          "models": 47
+        },
+        {
+          "declared": "apache-2.0",
+          "models": 18
+        },
+        {
+          "declared": "mit",
+          "models": 17
+        },
+        {
+          "declared": "creativeml-openrail-m",
+          "models": 8
+        },
+        {
+          "declared": "bsd-3-clause-clear",
+          "models": 3
+        },
+        {
+          "declared": "cc-by-4.0",
+          "models": 2
+        },
+        {
+          "declared": "ecl-2.0",
+          "models": 2
+        },
+        {
+          "declared": "artistic-2.0",
+          "models": 1
+        },
+        {
+          "declared": "cc",
+          "models": 1
+        },
+        {
+          "declared": "cc-by-nc-4.0",
+          "models": 1
+        },
+        {
+          "declared": "cc-by-sa-4.0",
+          "models": 1
+        },
+        {
+          "declared": "unknown",
+          "models": 1
+        }
+      ]
     }
   },
   "excluded_owners": [
@@ -790,30 +1248,47 @@
     "google",
     "Qwen",
     "mistralai",
-    "deepseek-ai"
+    "deepseek-ai",
+    "microsoft",
+    "openai",
+    "black-forest-labs",
+    "stabilityai",
+    "stable-diffusion-v1-5",
+    "CompVis"
   ],
   "snapshot": {
-    "built": "2026-11-14",
+    "built": "2026-12-02",
     "dataset": "librarian-bots/model_cards_with_metadata",
     "families": [
       "meta-llama",
       "google",
       "Qwen",
       "mistralai",
-      "deepseek-ai"
+      "deepseek-ai",
+      "microsoft",
+      "openai",
+      "black-forest-labs",
+      "stabilityai",
+      "stable-diffusion-v1-5",
+      "CompVis"
     ],
-    "owner_rows_added": 775,
+    "owner_rows_added": 917,
     "revision": "be6e07669ad32d67b5b0859cf45dd16493fed4b3",
-    "roots": 1866,
+    "roots": 2659,
     "rows": 914842,
     "self_loops": 1235
   },
-  "seconds": 1.63,
+  "seconds": 3.11,
   "coverage": {
-    "models": 213928,
-    "traced_on_every_branch": 205775,
-    "with_a_branch_beyond_the_graph": 6662,
-    "base_models_not_in_snapshot": 1108,
-    "base_models_outside_the_trees": 383
+    "models": 249684,
+    "traced_on_every_branch": 241439,
+    "with_a_branch_beyond_the_graph": 6719,
+    "base_models_not_in_snapshot": 1124,
+    "base_models_outside_the_trees": 402
+  },
+  "card_and_parents": {
+    "inheriting": 69456,
+    "not_on_own_card": 46644,
+    "not_on_own_or_parent_cards": 5572
   }
 }

@@ -34,6 +34,7 @@ MODELS = [
     "DavidAU/L3-Dark-Planet-8B",  # an ancestor outside the traced family trees
     "Comfy-Org/USO_1.0_Repackaged",  # a non-commercial licence two steps up, behind two Apache-2.0 cards
     "neo4j/text2cypher-gemma-2-9b-it-finetuned-2024v1",  # declares the licence it inherits
+    "TheBloke/Llama-2-7B-Chat-GGUF",  # inherits a licence the terms table does not hold (llama2)
 ]
 
 
@@ -57,6 +58,7 @@ def python_answers() -> list[dict[str, Any]]:
                     "declared_terms": r["declared_terms"],
                     "lineage": r["lineage"],
                     "lineage_unknown": [[e["model"], e["not_in_snapshot"], e["steps"]] for e in r["lineage_unknown"]],
+                    "unheld": [[u["licence"], u["nearest"]["ancestor"], u["nearest"]["steps"]] for u in r["unheld"]],
                 }
             )
         return out

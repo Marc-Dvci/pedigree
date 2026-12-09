@@ -70,7 +70,8 @@
     ],
     "declared_terms": "compared",
     "lineage": "traced",
-    "lineage_unknown": []
+    "lineage_unknown": [],
+    "unheld": []
   },
   {
     "model": "RedHatAI/Llama-3.2-1B-Instruct-FP8-dynamic",
@@ -129,7 +130,8 @@
     "naming": [],
     "declared_terms": "compared",
     "lineage": "traced",
-    "lineage_unknown": []
+    "lineage_unknown": [],
+    "unheld": []
   },
   {
     "model": "jinaai/jina-embeddings-v5-text-small-retrieval",
@@ -177,7 +179,8 @@
     "naming": [],
     "declared_terms": "compared",
     "lineage": "traced",
-    "lineage_unknown": []
+    "lineage_unknown": [],
+    "unheld": []
   },
   {
     "model": "Comfy-Org/Qwen-Image-2.1",
@@ -218,7 +221,8 @@
     "naming": [],
     "declared_terms": "unknown",
     "lineage": "traced",
-    "lineage_unknown": []
+    "lineage_unknown": [],
+    "unheld": []
   },
   {
     "model": "Comfy-Org/ltx-2",
@@ -250,7 +254,8 @@
     "naming": [],
     "declared_terms": "unknown",
     "lineage": "traced",
-    "lineage_unknown": []
+    "lineage_unknown": [],
+    "unheld": []
   },
   {
     "model": "zerofata/L3.3-GeneticLemonade-Final-v2-70B",
@@ -481,7 +486,8 @@
         true,
         2
       ]
-    ]
+    ],
+    "unheld": []
   },
   {
     "model": "mradermacher/Cthulhu-70B-v1-i1-GGUF",
@@ -767,6 +773,13 @@
         true,
         4
       ]
+    ],
+    "unheld": [
+      [
+        "other",
+        "TheDrummer/Fallen-Llama-3.3-R1-70B-v1",
+        2
+      ]
     ]
   },
   {
@@ -826,7 +839,8 @@
     "naming": [],
     "declared_terms": "compared",
     "lineage": "traced",
-    "lineage_unknown": []
+    "lineage_unknown": [],
+    "unheld": []
   },
   {
     "model": "meta-llama/Llama-3.1-8B-Instruct",
@@ -885,7 +899,8 @@
     "naming": [],
     "declared_terms": "compared",
     "lineage": "traced",
-    "lineage_unknown": []
+    "lineage_unknown": [],
+    "unheld": []
   },
   {
     "model": "Unbabel/Tower-Plus-72B",
@@ -939,7 +954,8 @@
     "naming": [],
     "declared_terms": "compared",
     "lineage": "traced",
-    "lineage_unknown": []
+    "lineage_unknown": [],
+    "unheld": []
   },
   {
     "model": "Bl4ckSpaces/AllInOne-XL-V12.5",
@@ -987,6 +1003,18 @@
         false,
         1
       ]
+    ],
+    "unheld": [
+      [
+        "cdla-permissive-2.0",
+        "LyliaEngine/Pony_Diffusion_V6_XL",
+        1
+      ],
+      [
+        "other",
+        "Laxhar/noobai-XL-1.0",
+        1
+      ]
     ]
   },
   {
@@ -998,7 +1026,8 @@
     "naming": [],
     "declared_terms": "unknown",
     "lineage": "not_in_snapshot",
-    "lineage_unknown": []
+    "lineage_unknown": [],
+    "unheld": []
   },
   {
     "model": "Casual-Autopsy/L3-Umbral-Mind-RP-v3.0-8B",
@@ -1009,7 +1038,8 @@
     "naming": [],
     "declared_terms": "none",
     "lineage": "outside",
-    "lineage_unknown": []
+    "lineage_unknown": [],
+    "unheld": []
   },
   {
     "model": "DavidAU/L3-Dark-Planet-8B",
@@ -1150,7 +1180,8 @@
         false,
         1
       ]
-    ]
+    ],
+    "unheld": []
   },
   {
     "model": "Comfy-Org/USO_1.0_Repackaged",
@@ -1217,7 +1248,8 @@
     "naming": [],
     "declared_terms": "compared",
     "lineage": "traced",
-    "lineage_unknown": []
+    "lineage_unknown": [],
+    "unheld": []
   },
   {
     "model": "neo4j/text2cypher-gemma-2-9b-it-finetuned-2024v1",
@@ -1249,6 +1281,25 @@
     "naming": [],
     "declared_terms": "compared",
     "lineage": "traced",
-    "lineage_unknown": []
+    "lineage_unknown": [],
+    "unheld": []
+  },
+  {
+    "model": "TheBloke/Llama-2-7B-Chat-GGUF",
+    "declared": "llama2",
+    "upstream_licences": [],
+    "inherited": [],
+    "differs": [],
+    "naming": [],
+    "declared_terms": "unknown",
+    "lineage": "traced",
+    "lineage_unknown": [],
+    "unheld": [
+      [
+        "llama2",
+        "meta-llama/Llama-2-7b-chat-hf",
+        1
+      ]
+    ]
   }
 ]

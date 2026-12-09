@@ -147,6 +147,16 @@ function lineageLines(r) {
   return lines;
 }
 
+// Licences declared upstream whose terms Pedigree does not hold (pedigree/cli.py, unheld_lines).
+function unheldLines(r) {
+  return (r.unheld || []).map((u) => {
+    const up = `${u.nearest.steps} step${u.nearest.steps === 1 ? "" : "s"} up`;
+    if (u.licence === "other") return `Inherits a licence named only in the card of ${u.nearest.ancestor} (${up}): Pedigree does not hold its terms; read them there.`;
+    if (u.licence === r.declared) return `Inherits ${u.licence} from ${u.nearest.ancestor} (${up}), the licence it declares too: Pedigree does not hold its terms.`;
+    return `Inherits ${u.licence} from ${u.nearest.ancestor} (${up}): Pedigree does not hold its terms; read them at the source.`;
+  });
+}
+
 function declaredTermsLine(r) {
   if (r.declared_terms !== "unknown" || !r.inherited.length) return null;
   if (r.declared_unresolved) return "Declared terms unknown: the licence is named only in its card. Compare it with the upstream terms below.";
@@ -155,6 +165,7 @@ function declaredTermsLine(r) {
 
 // Why a model inherits nothing, as the command line says it (pedigree/cli.py, no_inheritance).
 function noInheritance(r) {
+  if (r.parents.length && (r.unheld || []).length) return "No ancestor in this graph declares a licence whose terms Pedigree holds.";
   if (r.parents.length) return "No ancestor in this graph declares a licence with obligations.";
   if (r.declared_unresolved) return "No ancestor in this graph: the licence named in its card sets its terms.";
   if (r.declared) return `No ancestor in this graph: its own licence, ${r.declared}, sets its terms.`;
@@ -179,8 +190,8 @@ function show(id) {
     r.lineage === "not_in_snapshot" ? "Its card is not in the snapshot." : `Declares <b>${esc(r.declared_unresolved ? "a licence named in its card (Hub id other)" : r.declared || "no licence tag")}</b>.`;
   const inherits = r.upstream_licences.length
     ? `Inherits terms from ${r.upstream_licences.map((l) => `<b>${esc(l)}</b>`).join(", ")}.`
-    : r.lineage !== "traced" ? "" : r.parents.length ? "Inherits terms from no licence with obligations." : "Has no ancestor in this graph.";
-  const notes = lineageLines(r).map((l) => `<span class="unknown">${esc(l)}</span>`).join(" ");
+    : r.lineage !== "traced" ? "" : r.parents.length ? ((r.unheld || []).length ? "Inherits terms from no licence Pedigree holds." : "Inherits terms from no licence with obligations.") : "Has no ancestor in this graph.";
+  const notes = [...unheldLines(r), ...lineageLines(r)].map((l) => `<span class="unknown">${esc(l)}</span>`).join(" ");
   $("#verdict").innerHTML = `<h2>${esc(r.model)}</h2>
     <p>${declares} ${inherits}
     ${differs ? `<span class="flag">Declared terms differ from upstream terms: ${kinds.map(esc).join(", ")}.</span>` : ""}

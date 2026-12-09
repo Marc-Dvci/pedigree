@@ -34,6 +34,8 @@ def _connect(store: Path) -> Any:
 
 def no_inheritance(result: dict[str, Any]) -> str:
     """Why a model inherits nothing: no ancestor in the graph (its own licence sets its terms), or none with terms."""
+    if result["parents"] and result.get("unheld"):
+        return "No ancestor in the graph declares a licence whose terms Pedigree holds."
     if result["parents"]:
         return "No ancestor in the graph declares a licence with obligations."
     if result.get("declared_unresolved"):
@@ -76,6 +78,30 @@ def lineage_lines(result: dict[str, Any]) -> list[str]:
     return lines
 
 
+def unheld_lines(result: dict[str, Any]) -> list[str]:
+    """Licences declared upstream whose terms Pedigree does not hold: named, with where they come from."""
+    lines = []
+    for u in result.get("unheld") or []:
+        near = u["nearest"]
+        up = f"{near['steps']} step{'s' if near['steps'] != 1 else ''} up"
+        if u["licence"] == "other":
+            lines.append(
+                f"  Inherits a licence named only in the card of {near['ancestor']} ({up}): "
+                "Pedigree does not hold its terms; read them there"
+            )
+        elif u["licence"] == result.get("declared"):
+            lines.append(
+                f"  Inherits {u['licence']} from {near['ancestor']} ({up}), the licence it declares too: "
+                "Pedigree does not hold its terms"
+            )
+        else:
+            lines.append(
+                f"  Inherits {u['licence']} from {near['ancestor']} ({up}): "
+                "Pedigree does not hold its terms; read them at the source"
+            )
+    return lines
+
+
 def declared_terms_line(result: dict[str, Any]) -> str | None:
     """The declared terms Pedigree cannot compare: a licence named only in the card, or one its terms table lacks."""
     if result.get("declared_terms") != "unknown" or not result["inherited"]:
@@ -99,7 +125,7 @@ def render(result: dict[str, Any]) -> str:
         return "\n".join(lines + lineage_lines(result))
     if not result["inherited"]:
         lines.append(f"  {no_inheritance(result)}")
-        return "\n".join(lines + lineage_lines(result))
+        return "\n".join(lines + unheld_lines(result) + lineage_lines(result))
     by_licence: dict[str, list[dict[str, Any]]] = {}
     for item in result["inherited"]:
         by_licence.setdefault(item["licence"], []).append(item)
@@ -123,7 +149,7 @@ def render(result: dict[str, Any]) -> str:
         lines.append(
             f"  Non-commercial terms upstream: {', '.join(sorted({u['licence'] for u in result['non_commercial']}))}"
         )
-    return "\n".join(lines + lineage_lines(result))
+    return "\n".join(lines + unheld_lines(result) + lineage_lines(result))
 
 
 def not_in_graph(model_id: str, coverage: dict[str, Any]) -> str:
@@ -153,9 +179,12 @@ def cmd_check(a: argparse.Namespace) -> int:
 
 
 def needs_review(result: dict[str, Any]) -> bool:
-    """The hook reports a model whose upstream terms the declared licence does not carry, or cannot be compared with."""
+    """The hook reports a model whose upstream terms the declared licence does not carry, cannot be compared with, or
+    that inherits a licence whose terms Pedigree does not hold."""
     unknown = result.get("declared_terms") == "unknown" and bool(result["inherited"])
-    return bool(result["differs"] or result["naming"] or result["non_commercial"] or unknown)
+    # A licence Pedigree holds no terms for, declared upstream and not by the model itself (or named only in a card).
+    unread = any(u["licence"] == "other" or u["licence"] != result.get("declared") for u in result.get("unheld") or [])
+    return bool(result["differs"] or result["naming"] or result["non_commercial"] or unknown or unread)
 
 
 def _seen_file(session_id: str) -> Path | None:

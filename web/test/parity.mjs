@@ -28,6 +28,7 @@ for (const want of expected) {
     declared_terms: r.declared_terms,
     lineage: r.lineage,
     lineage_unknown: r.lineage_unknown.map((e) => [e.model, e.not_in_snapshot, e.steps]),
+    unheld: r.unheld.map((u) => [u.licence, u.nearest.ancestor, u.nearest.steps]),
   };
   if (JSON.stringify(got) !== JSON.stringify(want)) {
     failures += 1;

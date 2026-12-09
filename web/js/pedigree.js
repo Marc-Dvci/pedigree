@@ -105,6 +105,7 @@ export function check(graph, text) {
     declared_terms: declaredTerms,
     lineage,
     lineage_unknown: graph.rows(graph.queries.beyond, { id, families }),
+    unheld: graph.rows(graph.queries.unheld, { id }),
     parents: found.parents,
     inherited: upstream,
     differs,

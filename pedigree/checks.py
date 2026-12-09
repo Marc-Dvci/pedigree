@@ -83,6 +83,25 @@ def own(conn: relate.Connection, model_id: str) -> list[dict[str, Any]]:
     return rows(conn, OWN, {"id": model_id})
 
 
+# Ancestors that declare a licence whose terms Pedigree does not hold: a licence outside the terms table (llama2,
+# gpl-3.0, cc-by-4.0 ...) or one named only in the card (Hub id `other`). Their terms reach the model too, unread here.
+UNHELD = f"""
+MATCH p = ANY SHORTEST (m:Model {{id: $id}})-[:DERIVED_FROM]->{{1,{MAX_DEPTH}}}(a:Model)
+MATCH (a)-[:DECLARES]->(l:Licence)
+WHERE NOT EXISTS {{ (l)-[:REQUIRES]->(:Obligation) }}
+WITH l, a, length(p) AS steps
+ORDER BY steps ASC, a.id ASC
+WITH l.id AS licence, collect({{ancestor: a.id, steps: steps}})[0] AS nearest
+RETURN licence, nearest
+ORDER BY licence
+"""
+
+
+def unheld(conn: relate.Connection, model_id: str) -> list[dict[str, Any]]:
+    """Licences declared upstream whose terms Pedigree does not hold, each from its nearest ancestor."""
+    return rows(conn, UNHELD, {"id": model_id})
+
+
 # Where the declared family tree leaves the graph: an ancestor whose card is not in the snapshot (its licence and base
 # models are unknown), or one outside the families' trees whose own base models the build did not follow.
 BEYOND = f"""
@@ -100,7 +119,7 @@ def beyond(conn: relate.Connection, model_id: str) -> list[dict[str, Any]]:
 
 def query_texts() -> dict[str, Any]:
     """The Cypher the browser page runs, written to web/data/queries.json by the export."""
-    return {"inherited": INHERITED, "own": OWN, "beyond": BEYOND, "families": FAMILIES}
+    return {"inherited": INHERITED, "own": OWN, "beyond": BEYOND, "unheld": UNHELD, "families": FAMILIES}
 
 
 def coverage(conn: relate.Connection) -> dict[str, Any]:
@@ -167,6 +186,7 @@ def check(conn: relate.Connection, model_id: str) -> dict[str, Any]:
         "declared_terms": declared_terms,
         "lineage": lineage,
         "lineage_unknown": beyond(conn, model_id),
+        "unheld": unheld(conn, model_id),
         "parents": found["parents"],
         "inherited": upstream,
         "differs": differs,

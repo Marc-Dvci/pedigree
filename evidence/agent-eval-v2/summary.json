@@ -1,0 +1,86 @@
+{
+  "qwen4-max / lookup": {
+    "answers": 24,
+    "exact": 24,
+    "clauses_expected": 55,
+    "missed_clauses": 0,
+    "missed_licences": 0,
+    "wrong_source": 0,
+    "unheld_named": "6 of 6",
+    "no_card_named": "0 of 0",
+    "wrong_licences": 0,
+    "unsupported_clearances": 0,
+    "unparsed": 0,
+    "out_of_rounds": 0,
+    "median_tool_calls": 4.0,
+    "tool_calls": 105,
+    "by_kind": {
+      "one hop": {
+        "answers": 6,
+        "exact": 6,
+        "missed_clauses": 0,
+        "median_tool_calls": 4.0
+      },
+      "multi": {
+        "answers": 6,
+        "exact": 6,
+        "missed_clauses": 0,
+        "median_tool_calls": 5.5
+      },
+      "conflicting": {
+        "answers": 6,
+        "exact": 6,
+        "missed_clauses": 0,
+        "median_tool_calls": 3.5
+      },
+      "missing": {
+        "answers": 6,
+        "exact": 6,
+        "missed_clauses": 0,
+        "median_tool_calls": 3.5
+      }
+    }
+  },
+  "qwen4-max / relate": {
+    "answers": 24,
+    "exact": 24,
+    "clauses_expected": 55,
+    "missed_clauses": 0,
+    "missed_licences": 0,
+    "wrong_source": 0,
+    "unheld_named": "6 of 6",
+    "no_card_named": "0 of 0",
+    "wrong_licences": 0,
+    "unsupported_clearances": 0,
+    "unparsed": 0,
+    "out_of_rounds": 0,
+    "median_tool_calls": 1.0,
+    "tool_calls": 32,
+    "by_kind": {
+      "one hop": {
+        "answers": 6,
+        "exact": 6,
+        "missed_clauses": 0,
+        "median_tool_calls": 1.0
+      },
+      "multi": {
+        "answers": 6,
+        "exact": 6,
+        "missed_clauses": 0,
+        "median_tool_calls": 1.0
+      },
+      "conflicting": {
+        "answers": 6,
+        "exact": 6,
+        "missed_clauses": 0,
+        "median_tool_calls": 1.0
+      },
+      "missing": {
+        "answers": 6,
+        "exact": 6,
+        "missed_clauses": 0,
+        "median_tool_calls": 2.5
+      }
+    }
+  }
+}

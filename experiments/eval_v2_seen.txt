@@ -1,0 +1,25 @@
+# Models the evaluation harness had already been run on. experiments/eval_v2_cases.py leaves them out of the draw.
+Jeesup/svd-safety-l2_gsmrec_swift_jbb_remove50
+NousResearch/DeepHermes-AscensionMaze-RLAIF-8b-Atropos-GGUF
+Vardaan97/Qwen3.8-Flash-Next-Splash-Balanced-GGUF
+Zheng-Zong/AronaR1-DS-7B-v2-epoch_1
+agurung/cobalt-seeded-rl-base-ramp25-stoppen-gen4k-ep2-ncp10-iid30v11v
+byteshape/Qwen3-Coder-30B-A3B-Instruct-GGUF
+cyankiwi/bu-30b-a3b-preview-AWQ-4bit
+lthn/LEK-GPT-OSS-20B
+mburaksayici/golden_generate_qwen_0.5
+mlx-community/DeepSeek-V4.1-Flash-1017-oQ3e-ngram-mtp
+mradermacher/Holo2-235B-A22B-GGUF
+mradermacher/Llama-3.2-3B-Instruct-heretic-ablitered-uncensored-GGUF
+mradermacher/MasriSwitch-Gemma3n-Transcriber-v1-i1-GGUF
+mradermacher/OYM-Qimi-122B-A10B-K2.6-i1-GGUF
+mradermacher/Pokemon-Red-Qwen3-80B-i1-GGUF
+mradermacher/QiMing-LongWriter-20B-MXFP4-i1-GGUF
+mradermacher/Slimaki-24B-v1-GGUF
+mradermacher/SummLlama3-8B-GGUF
+mradermacher/UI_Simulator_R_Web-i1-GGUF
+mradermacher/prose-rewriter-1.7b-v2.2-GGUF
+ne-al/finetuned-llama-3.2-3b
+neptunite/moodyDesireMix_GGUF
+r1r21nb/qwen2.5-3b-instruct.Q4_K_M.gguf
+rhymeswithlion/MIDI-LLM_Llama-3.2-1B-Q4_K_M-GGUF

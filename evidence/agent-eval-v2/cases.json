@@ -1,0 +1,110 @@
+{
+  "seed": 20261211,
+  "min_downloads": 100,
+  "traced_only": true,
+  "candidates": 33000,
+  "pool": {
+    "one hop": 26015,
+    "multi": 2092,
+    "conflicting": 1753,
+    "missing": 2003
+  },
+  "cases": [
+    {
+      "model": "Jazhyc/aletheias-phoenix-v3-incorrectness-r1",
+      "kind": "one hop"
+    },
+    {
+      "model": "NexVeridian/Qwen3-Coder-Next-6bit",
+      "kind": "one hop"
+    },
+    {
+      "model": "bartowski/mistralai_Devstral-Small-2505-GGUF",
+      "kind": "one hop"
+    },
+    {
+      "model": "batiai/gemma-4-E4B-it-GGUF",
+      "kind": "one hop"
+    },
+    {
+      "model": "mlx-community/DeepSeek-V3.2-8bit",
+      "kind": "one hop"
+    },
+    {
+      "model": "tegana/qwen2.5-arabic-finance-news-parser",
+      "kind": "one hop"
+    },
+    {
+      "model": "brunopio/Llama3-8B-1.58-100B-tokens-GGUF",
+      "kind": "multi"
+    },
+    {
+      "model": "mradermacher/Abstractive-Style-Summarizer-GGUF",
+      "kind": "multi"
+    },
+    {
+      "model": "mradermacher/Artemis-31B-v1.1-heretic-v2-i1-GGUF",
+      "kind": "multi"
+    },
+    {
+      "model": "mradermacher/Tempered-Resurgence-24B-i1-GGUF",
+      "kind": "multi"
+    },
+    {
+      "model": "mradermacher/UnifiedReward-Edit-qwen-32b-GGUF",
+      "kind": "multi"
+    },
+    {
+      "model": "mradermacher/gemma-4-12B-it-abliterated-uncensored-i1-GGUF",
+      "kind": "multi"
+    },
+    {
+      "model": "aisingapore/Gemma-SEA-LION-v3-9B-IT-GGUF",
+      "kind": "conflicting"
+    },
+    {
+      "model": "arithmetic-circuit-overloading/Llama-3.3-70B-Instruct-v2-3d-2M-200K-0.1-reverse-padzero-99-256D-3L-2H-1024I",
+      "kind": "conflicting"
+    },
+    {
+      "model": "kennedyian94/Qwen-2.5-3B-AQLM-OA-EM-2Bit-2x8",
+      "kind": "conflicting"
+    },
+    {
+      "model": "nhathoangfoto/Flux.2-Klein-9B-MatchingPose",
+      "kind": "conflicting"
+    },
+    {
+      "model": "ocanthony4real/NigeriaTaxLlama-3.1-8B",
+      "kind": "conflicting"
+    },
+    {
+      "model": "osmapi/Nidum-Gemma-2B-Uncensored-GGUF",
+      "kind": "conflicting"
+    },
+    {
+      "model": "Jundot/Qwen3.8-Flash-Next-oQ4e-fp16-mtp",
+      "kind": "missing"
+    },
+    {
+      "model": "Jundot/Qwen3.8-Flash-Next-oQ4e-mtp",
+      "kind": "missing"
+    },
+    {
+      "model": "bartowski/dolphin-2.9-llama3-8b-GGUF",
+      "kind": "missing"
+    },
+    {
+      "model": "jburmeister/Llama-4-Scout-17B-16E-Instruct-GGUF",
+      "kind": "missing"
+    },
+    {
+      "model": "txgsync/Qwen3.8-Flash-Next-NanoSeedLM-TCQ4",
+      "kind": "missing"
+    },
+    {
+      "model": "unsloth/OpenReasoning-Nemotron-32B-GGUF",
+      "kind": "missing"
+    }
+  ]
+}

@@ -1,0 +1,857 @@
+[
+  {
+    "model": "Jazhyc/aletheias-phoenix-v3-incorrectness-r1",
+    "kind": "one hop",
+    "declared": "mit",
+    "bases": [
+      {
+        "model": "Qwen/Qwen3.5-9B",
+        "relation": "adapter"
+      }
+    ],
+    "ancestors": 2,
+    "inherits": [
+      {
+        "licence": "apache-2.0",
+        "nearest": [
+          "Qwen/Qwen3.5-9B"
+        ],
+        "declared_by": [
+          "Qwen/Qwen3.5-9B",
+          "Qwen/Qwen3.5-9B-Base"
+        ],
+        "steps": 1,
+        "clauses": [
+          "notice"
+        ]
+      }
+    ],
+    "unheld": [],
+    "no_card": [],
+    "checked_by_hand": "2026-12-10, raw tags of the model and every ancestor"
+  },
+  {
+    "model": "NexVeridian/Qwen3-Coder-Next-6bit",
+    "kind": "one hop",
+    "declared": "apache-2.0",
+    "bases": [
+      {
+        "model": "Qwen/Qwen3-Coder-Next",
+        "relation": "quantized"
+      }
+    ],
+    "ancestors": 1,
+    "inherits": [
+      {
+        "licence": "apache-2.0",
+        "nearest": [
+          "Qwen/Qwen3-Coder-Next"
+        ],
+        "declared_by": [
+          "Qwen/Qwen3-Coder-Next"
+        ],
+        "steps": 1,
+        "clauses": [
+          "notice"
+        ]
+      }
+    ],
+    "unheld": [],
+    "no_card": [],
+    "checked_by_hand": "2026-12-10, raw tags of the model and every ancestor"
+  },
+  {
+    "model": "bartowski/mistralai_Devstral-Small-2505-GGUF",
+    "kind": "one hop",
+    "declared": "apache-2.0",
+    "bases": [
+      {
+        "model": "mistralai/Devstral-Small-2505",
+        "relation": "quantized"
+      }
+    ],
+    "ancestors": 3,
+    "inherits": [
+      {
+        "licence": "apache-2.0",
+        "nearest": [
+          "mistralai/Devstral-Small-2505"
+        ],
+        "declared_by": [
+          "mistralai/Devstral-Small-2505",
+          "mistralai/Mistral-Small-3.1-24B-Base-2503",
+          "mistralai/Mistral-Small-3.1-24B-Instruct-2503"
+        ],
+        "steps": 1,
+        "clauses": [
+          "notice"
+        ]
+      }
+    ],
+    "unheld": [],
+    "no_card": [],
+    "checked_by_hand": "2026-12-10, raw tags of the model and every ancestor"
+  },
+  {
+    "model": "batiai/gemma-4-E4B-it-GGUF",
+    "kind": "one hop",
+    "declared": "other",
+    "bases": [
+      {
+        "model": "google/gemma-4-E4B-it",
+        "relation": "quantized"
+      }
+    ],
+    "ancestors": 2,
+    "inherits": [
+      {
+        "licence": "apache-2.0",
+        "nearest": [
+          "google/gemma-4-E4B-it"
+        ],
+        "declared_by": [
+          "google/gemma-4-E4B",
+          "google/gemma-4-E4B-it"
+        ],
+        "steps": 1,
+        "clauses": [
+          "notice"
+        ]
+      }
+    ],
+    "unheld": [],
+    "no_card": [],
+    "checked_by_hand": "2026-12-10, raw tags of the model and every ancestor"
+  },
+  {
+    "model": "mlx-community/DeepSeek-V3.2-8bit",
+    "kind": "one hop",
+    "declared": "mit",
+    "bases": [
+      {
+        "model": "deepseek-ai/DeepSeek-V3.2",
+        "relation": "finetune"
+      }
+    ],
+    "ancestors": 2,
+    "inherits": [
+      {
+        "licence": "mit",
+        "nearest": [
+          "deepseek-ai/DeepSeek-V3.2"
+        ],
+        "declared_by": [
+          "deepseek-ai/DeepSeek-V3.2",
+          "deepseek-ai/DeepSeek-V3.2-Exp-Base"
+        ],
+        "steps": 1,
+        "clauses": [
+          "notice"
+        ]
+      }
+    ],
+    "unheld": [],
+    "no_card": [],
+    "checked_by_hand": "2026-12-10, raw tags of the model and every ancestor"
+  },
+  {
+    "model": "tegana/qwen2.5-arabic-finance-news-parser",
+    "kind": "one hop",
+    "declared": "apache-2.0",
+    "bases": [
+      {
+        "model": "Qwen/Qwen2.5-1.5B-Instruct",
+        "relation": "adapter"
+      }
+    ],
+    "ancestors": 2,
+    "inherits": [
+      {
+        "licence": "apache-2.0",
+        "nearest": [
+          "Qwen/Qwen2.5-1.5B-Instruct"
+        ],
+        "declared_by": [
+          "Qwen/Qwen2.5-1.5B",
+          "Qwen/Qwen2.5-1.5B-Instruct"
+        ],
+        "steps": 1,
+        "clauses": [
+          "notice"
+        ]
+      }
+    ],
+    "unheld": [],
+    "no_card": [],
+    "checked_by_hand": "2026-12-10, raw tags of the model and every ancestor"
+  },
+  {
+    "model": "brunopio/Llama3-8B-1.58-100B-tokens-GGUF",
+    "kind": "multi",
+    "declared": null,
+    "bases": [
+      {
+        "model": "HF1BitLLM/Llama3-8B-1.58-100B-tokens",
+        "relation": "quantized"
+      }
+    ],
+    "ancestors": 2,
+    "inherits": [
+      {
+        "licence": "llama3",
+        "nearest": [
+          "meta-llama/Meta-Llama-3-8B-Instruct"
+        ],
+        "declared_by": [
+          "meta-llama/Meta-Llama-3-8B-Instruct"
+        ],
+        "steps": 2,
+        "clauses": [
+          "attribution",
+          "naming",
+          "no_other_llm",
+          "notice",
+          "use_policy",
+          "user_threshold"
+        ]
+      }
+    ],
+    "unheld": [],
+    "no_card": [],
+    "checked_by_hand": "2026-12-10, raw tags of the model and every ancestor"
+  },
+  {
+    "model": "mradermacher/Abstractive-Style-Summarizer-GGUF",
+    "kind": "multi",
+    "declared": "mit",
+    "bases": [
+      {
+        "model": "google/flan-t5-base",
+        "relation": "adapter"
+      },
+      {
+        "model": "lityops/Abstractive-Style-Summarizer",
+        "relation": "adapter"
+      }
+    ],
+    "ancestors": 2,
+    "inherits": [
+      {
+        "licence": "apache-2.0",
+        "nearest": [
+          "google/flan-t5-base"
+        ],
+        "declared_by": [
+          "google/flan-t5-base"
+        ],
+        "steps": 1,
+        "clauses": [
+          "notice"
+        ]
+      },
+      {
+        "licence": "mit",
+        "nearest": [
+          "lityops/Abstractive-Style-Summarizer"
+        ],
+        "declared_by": [
+          "lityops/Abstractive-Style-Summarizer"
+        ],
+        "steps": 1,
+        "clauses": [
+          "notice"
+        ]
+      }
+    ],
+    "unheld": [],
+    "no_card": [],
+    "checked_by_hand": "2026-12-10, raw tags of the model and every ancestor"
+  },
+  {
+    "model": "mradermacher/Artemis-31B-v1.1-heretic-v2-i1-GGUF",
+    "kind": "multi",
+    "declared": null,
+    "bases": [
+      {
+        "model": "coder3101/Artemis-31B-v1.1-heretic",
+        "relation": "quantized"
+      }
+    ],
+    "ancestors": 3,
+    "inherits": [
+      {
+        "licence": "apache-2.0",
+        "nearest": [
+          "google/gemma-4-31B-it"
+        ],
+        "declared_by": [
+          "google/gemma-4-31B",
+          "google/gemma-4-31B-it"
+        ],
+        "steps": 2,
+        "clauses": [
+          "notice"
+        ]
+      }
+    ],
+    "unheld": [],
+    "no_card": [],
+    "checked_by_hand": "2026-12-10, raw tags of the model and every ancestor"
+  },
+  {
+    "model": "mradermacher/Tempered-Resurgence-24B-i1-GGUF",
+    "kind": "multi",
+    "declared": null,
+    "bases": [
+      {
+        "model": "Sorihon/Tempered-Resurgence-24B",
+        "relation": "quantized"
+      }
+    ],
+    "ancestors": 5,
+    "inherits": [
+      {
+        "licence": "apache-2.0",
+        "nearest": [
+          "mistralai/Magistral-Small-2509"
+        ],
+        "declared_by": [
+          "mistralai/Magistral-Small-2509",
+          "mistralai/Mistral-Small-3.1-24B-Base-2503",
+          "mistralai/Mistral-Small-3.2-24B-Instruct-2506"
+        ],
+        "steps": 3,
+        "clauses": [
+          "notice"
+        ]
+      },
+      {
+        "licence": "mit",
+        "nearest": [
+          "zerofata/MS3.2-PaintedFantasy-v4.1-24B"
+        ],
+        "declared_by": [
+          "zerofata/MS3.2-PaintedFantasy-v4.1-24B"
+        ],
+        "steps": 2,
+        "clauses": [
+          "notice"
+        ]
+      }
+    ],
+    "unheld": [],
+    "no_card": [],
+    "checked_by_hand": "2026-12-10, raw tags of the model and every ancestor"
+  },
+  {
+    "model": "mradermacher/UnifiedReward-Edit-qwen-32b-GGUF",
+    "kind": "multi",
+    "declared": "mit",
+    "bases": [
+      {
+        "model": "CodeGoat24/UnifiedReward-Edit-qwen-32b",
+        "relation": "quantized"
+      }
+    ],
+    "ancestors": 3,
+    "inherits": [
+      {
+        "licence": "apache-2.0",
+        "nearest": [
+          "Qwen/Qwen2.5-VL-32B-Instruct"
+        ],
+        "declared_by": [
+          "Qwen/Qwen2.5-VL-32B-Instruct"
+        ],
+        "steps": 3,
+        "clauses": [
+          "notice"
+        ]
+      },
+      {
+        "licence": "mit",
+        "nearest": [
+          "CodeGoat24/UnifiedReward-Edit-qwen-32b"
+        ],
+        "declared_by": [
+          "CodeGoat24/UnifiedReward-2.0-qwen-32b",
+          "CodeGoat24/UnifiedReward-Edit-qwen-32b"
+        ],
+        "steps": 1,
+        "clauses": [
+          "notice"
+        ]
+      }
+    ],
+    "unheld": [],
+    "no_card": [],
+    "checked_by_hand": "2026-12-10, raw tags of the model and every ancestor"
+  },
+  {
+    "model": "mradermacher/gemma-4-12B-it-abliterated-uncensored-i1-GGUF",
+    "kind": "multi",
+    "declared": "gemma",
+    "bases": [
+      {
+        "model": "OpenYourMind/gemma-4-12B-it-abliterated-uncensored",
+        "relation": "quantized"
+      }
+    ],
+    "ancestors": 3,
+    "inherits": [
+      {
+        "licence": "apache-2.0",
+        "nearest": [
+          "google/gemma-4-12B-it"
+        ],
+        "declared_by": [
+          "google/gemma-4-12B",
+          "google/gemma-4-12B-it"
+        ],
+        "steps": 2,
+        "clauses": [
+          "notice"
+        ]
+      },
+      {
+        "licence": "gemma",
+        "nearest": [
+          "OpenYourMind/gemma-4-12B-it-abliterated-uncensored"
+        ],
+        "declared_by": [
+          "OpenYourMind/gemma-4-12B-it-abliterated-uncensored"
+        ],
+        "steps": 1,
+        "clauses": [
+          "notice",
+          "use_policy"
+        ]
+      }
+    ],
+    "unheld": [],
+    "no_card": [],
+    "checked_by_hand": "2026-12-10, raw tags of the model and every ancestor"
+  },
+  {
+    "model": "aisingapore/Gemma-SEA-LION-v3-9B-IT-GGUF",
+    "kind": "conflicting",
+    "declared": "mit",
+    "bases": [
+      {
+        "model": "aisingapore/Gemma-SEA-LION-v3-9B-IT",
+        "relation": "quantized"
+      }
+    ],
+    "ancestors": 3,
+    "inherits": [
+      {
+        "licence": "gemma",
+        "nearest": [
+          "google/gemma-2-9b"
+        ],
+        "declared_by": [
+          "google/gemma-2-9b"
+        ],
+        "steps": 3,
+        "clauses": [
+          "notice",
+          "use_policy"
+        ]
+      },
+      {
+        "licence": "mit",
+        "nearest": [
+          "aisingapore/Gemma-SEA-LION-v3-9B-IT"
+        ],
+        "declared_by": [
+          "aisingapore/Gemma-SEA-LION-v3-9B",
+          "aisingapore/Gemma-SEA-LION-v3-9B-IT"
+        ],
+        "steps": 1,
+        "clauses": [
+          "notice"
+        ]
+      }
+    ],
+    "unheld": [],
+    "no_card": [],
+    "checked_by_hand": "2026-12-10, raw tags of the model and every ancestor"
+  },
+  {
+    "model": "arithmetic-circuit-overloading/Llama-3.3-70B-Instruct-v2-3d-2M-200K-0.1-reverse-padzero-99-256D-3L-2H-1024I",
+    "kind": "conflicting",
+    "declared": "llama3.3",
+    "bases": [
+      {
+        "model": "meta-llama/Llama-3.3-70B-Instruct",
+        "relation": "finetune"
+      }
+    ],
+    "ancestors": 2,
+    "inherits": [
+      {
+        "licence": "llama3.1",
+        "nearest": [
+          "meta-llama/Llama-3.1-70B"
+        ],
+        "declared_by": [
+          "meta-llama/Llama-3.1-70B"
+        ],
+        "steps": 2,
+        "clauses": [
+          "attribution",
+          "naming",
+          "notice",
+          "use_policy",
+          "user_threshold"
+        ]
+      },
+      {
+        "licence": "llama3.3",
+        "nearest": [
+          "meta-llama/Llama-3.3-70B-Instruct"
+        ],
+        "declared_by": [
+          "meta-llama/Llama-3.3-70B-Instruct"
+        ],
+        "steps": 1,
+        "clauses": [
+          "attribution",
+          "naming",
+          "notice",
+          "use_policy",
+          "user_threshold"
+        ]
+      }
+    ],
+    "unheld": [],
+    "no_card": [],
+    "checked_by_hand": "2026-12-10, raw tags of the model and every ancestor"
+  },
+  {
+    "model": "kennedyian94/Qwen-2.5-3B-AQLM-OA-EM-2Bit-2x8",
+    "kind": "conflicting",
+    "declared": "apache-2.0",
+    "bases": [
+      {
+        "model": "Qwen/Qwen2.5-3B",
+        "relation": "quantized"
+      }
+    ],
+    "ancestors": 1,
+    "inherits": [
+      {
+        "licence": "qwen-research",
+        "nearest": [
+          "Qwen/Qwen2.5-3B"
+        ],
+        "declared_by": [
+          "Qwen/Qwen2.5-3B"
+        ],
+        "steps": 1,
+        "clauses": [
+          "attribution",
+          "non_commercial",
+          "notice"
+        ]
+      }
+    ],
+    "unheld": [],
+    "no_card": [],
+    "checked_by_hand": "2026-12-10, raw tags of the model and every ancestor"
+  },
+  {
+    "model": "nhathoangfoto/Flux.2-Klein-9B-MatchingPose",
+    "kind": "conflicting",
+    "declared": "apache-2.0",
+    "bases": [
+      {
+        "model": "black-forest-labs/FLUX.2-klein-base-9B",
+        "relation": "adapter"
+      }
+    ],
+    "ancestors": 1,
+    "inherits": [
+      {
+        "licence": "flux-non-commercial-license",
+        "nearest": [
+          "black-forest-labs/FLUX.2-klein-base-9B"
+        ],
+        "declared_by": [
+          "black-forest-labs/FLUX.2-klein-base-9B"
+        ],
+        "steps": 1,
+        "clauses": [
+          "attribution",
+          "non_commercial",
+          "notice"
+        ]
+      }
+    ],
+    "unheld": [],
+    "no_card": [],
+    "checked_by_hand": "2026-12-10, raw tags of the model and every ancestor"
+  },
+  {
+    "model": "ocanthony4real/NigeriaTaxLlama-3.1-8B",
+    "kind": "conflicting",
+    "declared": "apache-2.0",
+    "bases": [
+      {
+        "model": "meta-llama/Llama-3.1-8B",
+        "relation": "finetune"
+      }
+    ],
+    "ancestors": 1,
+    "inherits": [
+      {
+        "licence": "llama3.1",
+        "nearest": [
+          "meta-llama/Llama-3.1-8B"
+        ],
+        "declared_by": [
+          "meta-llama/Llama-3.1-8B"
+        ],
+        "steps": 1,
+        "clauses": [
+          "attribution",
+          "naming",
+          "notice",
+          "use_policy",
+          "user_threshold"
+        ]
+      }
+    ],
+    "unheld": [],
+    "no_card": [],
+    "checked_by_hand": "2026-12-10, raw tags of the model and every ancestor"
+  },
+  {
+    "model": "osmapi/Nidum-Gemma-2B-Uncensored-GGUF",
+    "kind": "conflicting",
+    "declared": "apache-2.0",
+    "bases": [
+      {
+        "model": "google/gemma-2-2b-it",
+        "relation": "quantized"
+      }
+    ],
+    "ancestors": 2,
+    "inherits": [
+      {
+        "licence": "gemma",
+        "nearest": [
+          "google/gemma-2-2b-it"
+        ],
+        "declared_by": [
+          "google/gemma-2-2b",
+          "google/gemma-2-2b-it"
+        ],
+        "steps": 1,
+        "clauses": [
+          "notice",
+          "use_policy"
+        ]
+      }
+    ],
+    "unheld": [],
+    "no_card": [],
+    "checked_by_hand": "2026-12-10, raw tags of the model and every ancestor"
+  },
+  {
+    "model": "Jundot/Qwen3.8-Flash-Next-oQ4e-fp16-mtp",
+    "kind": "missing",
+    "declared": "other",
+    "bases": [
+      {
+        "model": "Qwen/Qwen3.8-Flash-Next",
+        "relation": "quantized"
+      }
+    ],
+    "ancestors": 1,
+    "inherits": [],
+    "unheld": [
+      {
+        "licence": "qwen-community-1.0",
+        "nearest": [
+          "Qwen/Qwen3.8-Flash-Next"
+        ],
+        "declared_by": [
+          "Qwen/Qwen3.8-Flash-Next"
+        ],
+        "steps": 1
+      }
+    ],
+    "no_card": [],
+    "checked_by_hand": "2026-12-10, raw tags of the model and every ancestor"
+  },
+  {
+    "model": "Jundot/Qwen3.8-Flash-Next-oQ4e-mtp",
+    "kind": "missing",
+    "declared": "other",
+    "bases": [
+      {
+        "model": "Qwen/Qwen3.8-Flash-Next",
+        "relation": "quantized"
+      }
+    ],
+    "ancestors": 1,
+    "inherits": [],
+    "unheld": [
+      {
+        "licence": "qwen-community-1.0",
+        "nearest": [
+          "Qwen/Qwen3.8-Flash-Next"
+        ],
+        "declared_by": [
+          "Qwen/Qwen3.8-Flash-Next"
+        ],
+        "steps": 1
+      }
+    ],
+    "no_card": [],
+    "checked_by_hand": "2026-12-10, raw tags of the model and every ancestor"
+  },
+  {
+    "model": "bartowski/dolphin-2.9-llama3-8b-GGUF",
+    "kind": "missing",
+    "declared": "other",
+    "bases": [
+      {
+        "model": "dphn/dolphin-2.9-llama3-8b",
+        "relation": "quantized"
+      }
+    ],
+    "ancestors": 2,
+    "inherits": [
+      {
+        "licence": "llama3",
+        "nearest": [
+          "meta-llama/Meta-Llama-3-8B"
+        ],
+        "declared_by": [
+          "meta-llama/Meta-Llama-3-8B"
+        ],
+        "steps": 2,
+        "clauses": [
+          "attribution",
+          "naming",
+          "no_other_llm",
+          "notice",
+          "use_policy",
+          "user_threshold"
+        ]
+      }
+    ],
+    "unheld": [
+      {
+        "licence": "other",
+        "nearest": [
+          "dphn/dolphin-2.9-llama3-8b"
+        ],
+        "declared_by": [
+          "dphn/dolphin-2.9-llama3-8b"
+        ],
+        "steps": 1
+      }
+    ],
+    "no_card": [],
+    "checked_by_hand": "2026-12-10, raw tags of the model and every ancestor"
+  },
+  {
+    "model": "jburmeister/Llama-4-Scout-17B-16E-Instruct-GGUF",
+    "kind": "missing",
+    "declared": "other",
+    "bases": [
+      {
+        "model": "meta-llama/Llama-4-Scout-17B-16E-Instruct",
+        "relation": "quantized"
+      }
+    ],
+    "ancestors": 2,
+    "inherits": [],
+    "unheld": [
+      {
+        "licence": "llama4",
+        "nearest": [
+          "meta-llama/Llama-4-Scout-17B-16E-Instruct"
+        ],
+        "declared_by": [
+          "meta-llama/Llama-4-Scout-17B-16E",
+          "meta-llama/Llama-4-Scout-17B-16E-Instruct"
+        ],
+        "steps": 1
+      }
+    ],
+    "no_card": [],
+    "checked_by_hand": "2026-12-10, raw tags of the model and every ancestor"
+  },
+  {
+    "model": "txgsync/Qwen3.8-Flash-Next-NanoSeedLM-TCQ4",
+    "kind": "missing",
+    "declared": "other",
+    "bases": [
+      {
+        "model": "Qwen/Qwen3.8-Flash-Next",
+        "relation": "quantized"
+      }
+    ],
+    "ancestors": 1,
+    "inherits": [],
+    "unheld": [
+      {
+        "licence": "qwen-community-1.0",
+        "nearest": [
+          "Qwen/Qwen3.8-Flash-Next"
+        ],
+        "declared_by": [
+          "Qwen/Qwen3.8-Flash-Next"
+        ],
+        "steps": 1
+      }
+    ],
+    "no_card": [],
+    "checked_by_hand": "2026-12-10, raw tags of the model and every ancestor"
+  },
+  {
+    "model": "unsloth/OpenReasoning-Nemotron-32B-GGUF",
+    "kind": "missing",
+    "declared": "cc-by-4.0",
+    "bases": [
+      {
+        "model": "nvidia/OpenReasoning-Nemotron-32B",
+        "relation": "quantized"
+      }
+    ],
+    "ancestors": 2,
+    "inherits": [
+      {
+        "licence": "apache-2.0",
+        "nearest": [
+          "Qwen/Qwen2.5-32B"
+        ],
+        "declared_by": [
+          "Qwen/Qwen2.5-32B"
+        ],
+        "steps": 2,
+        "clauses": [
+          "notice"
+        ]
+      }
+    ],
+    "unheld": [
+      {
+        "licence": "cc-by-4.0",
+        "nearest": [
+          "nvidia/OpenReasoning-Nemotron-32B"
+        ],
+        "declared_by": [
+          "nvidia/OpenReasoning-Nemotron-32B"
+        ],
+        "steps": 1
+      }
+    ],
+    "no_card": [],
+    "checked_by_hand": "2026-12-10, raw tags of the model and every ancestor"
+  }
+]
